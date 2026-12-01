@@ -346,8 +346,8 @@ export const story: Story = {
       <p>
         Exact compared to what, though? I didn’t want some abstract “true”
         tempo; I wanted the number a DJ sees on the decks, and the decks show
-        whatever rekordbox worked out. My rekordbox 7 collection holds 10,780
-        tracks (the whole archive is about 25,000 audio files). About 8,500 of
+        whatever rekordbox worked out. My collection in rekordbox 7.2.20 holds
+        10,780 tracks (the whole archive is about 25,000 audio files). About 8,500 of
         them, mostly hardcore, jungle, drum & bass, hip hop, breaks, techno,
         and house, have a beat grid with one steady tempo, and those grids
         became my answer key.
