@@ -170,6 +170,18 @@ export const projects: Project[] = [
     slug: "icefinder",
   },
   {
+    name: "crate-labels",
+    category: "Music",
+    description:
+      "Prints DJ labels for vinyl records. It looks a record up on Discogs and adds each track’s tempo and key, worked out in the browser from audio you play or upload. Labels print on Bluetooth label printers or through the print dialog.",
+    // A web app in TypeScript; the label engine is Go compiled to WebAssembly.
+    language: "TypeScript",
+    year: "2026",
+    url: "https://crate.jagiello.dev/",
+    // Private repo, so no `repo`: the page has no source link.
+    slug: "crate-labels",
+  },
+  {
     name: "gopower-z",
     category: "Hardware",
     description:

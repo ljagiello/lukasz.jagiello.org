@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { type Project, projects } from "../site";
 import { updated } from "../updated";
 import { story as airdash } from "./airdash";
+import { story as crateLabels } from "./crate-labels";
 import { story as ctfSkills } from "./ctf-skills";
 import { story as gitClone } from "./git-clone";
 import { story as gopowerZ } from "./gopower-z";
@@ -50,6 +51,7 @@ export type Story = {
 // too.
 export const stories: Record<string, Story> = {
   icefinder,
+  "crate-labels": crateLabels,
   "gopower-z": gopowerZ,
   "lastwar-client": lastwarClient,
   "ctf-skills": ctfSkills,
