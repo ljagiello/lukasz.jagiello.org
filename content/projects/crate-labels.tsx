@@ -248,22 +248,23 @@ function CamelotWheel() {
 }
 
 // Key scores on GiantSteps Key (604 Beatport previews), best weighted score
-// first. rekordbox (2015) and Mixed In Key 7: Knees et al.'s 2015 tests, from
-// the GiantSteps results table. Mixed In Key 8.3 and rekordbox 7: the
-// MusicalKeyCNN README, which lists that rekordbox as "7.12" (likely 7.1.2;
-// there is no 7.12 release). Korzeniowski and Widmer: their paper. Mixed In Key 12:
+// first. rekordbox v3.2.2 and Mixed-In-Key 7: Knees et al.'s 2015 paper,
+// Table 5. Mixed In Key 8.3 and rekordbox: the MusicalKeyCNN README, whose
+// scores were added on 2025-06-18 and list that rekordbox as "7.12": 7.1.2,
+// since it predates 7.1.4 (2025-07-24), whose release notes say key analysis
+// was improved. Korzeniowski and Widmer: their paper. Mixed In Key 12:
 // the owner's own run. crate-labels: the single pre-registered runs in the
 // app's key notes (web/src/key/cnn/INTEGRATION.md). "Unrelated" is the share of
 // answers that are not the key, a fifth, the relative or the parallel.
 const keyScores = [
-  { name: "rekordbox (2015)", exact: "71.9%", weighted: "79.6", unrelated: "6.8%" },
+  { name: "rekordbox 3.2.2 (2015)", exact: "71.9%", weighted: "79.6", unrelated: "6.8%" },
   { name: "Mixed In Key 12 (my own run)", exact: "70.4%", weighted: "76.5", unrelated: "13.1%" },
   { name: "Mixed In Key 8.3", exact: "69.4%", weighted: "75.7", unrelated: "13.7%" },
   { name: "crate-labels key network", exact: "69.0%", weighted: "75.4", unrelated: "13.7%", ours: true },
   { name: "Korzeniowski and Widmer’s network", exact: "67.9%", weighted: "74.6", unrelated: "–" },
   { name: "Mixed In Key 7 (2015)", exact: "67.2%", weighted: "74.6", unrelated: "12.6%" },
   { name: "crate-labels classical estimator (earlier version)", exact: "57.9%", weighted: "66.9", unrelated: "–" },
-  { name: "rekordbox 7", exact: "56.8%", weighted: "65.5", unrelated: "20.4%" },
+  { name: "rekordbox 7.1.2 (June 2025)", exact: "56.8%", weighted: "65.5", unrelated: "20.4%" },
 ];
 
 // The write-up on /projects/crate-labels. See index.ts for the fields.
@@ -849,11 +850,15 @@ export const story: Story = {
         </table>
       </div>
       <p>
-        Knees and colleagues tested rekordbox and Mixed In Key 7 when they
-        published the set in 2015. Mixed In Key 8.3 and rekordbox 7 (listed as
-        7.12) come from the table in the{" "}
+        Knees and colleagues tested rekordbox 3.2.2 and Mixed In Key 7 when
+        they published the set in 2015. Mixed In Key 8.3 and rekordbox come from
+        the table in the{" "}
         <a href="https://github.com/a1ex90/MusicalKeyCNN">MusicalKeyCNN</a>{" "}
-        project, Korzeniowski and Widmer report their own network, and I ran
+        project, added in June 2025, which lists that rekordbox as “7.12”: 7.1.2,
+        since rekordbox 7.1.4, whose release notes say its key analysis got more
+        accurate, came out the month after. I haven’t measured rekordbox 7.2.20,
+        the version I use, on this set, so that row says nothing about today’s
+        rekordbox. Korzeniowski and Widmer report their own network, and I ran
         Mixed In Key 12 myself. The last column is the share of answers that
         aren’t the key, a fifth, the relative, or the parallel; a dash means
         nobody published it.
@@ -863,10 +868,10 @@ export const story: Story = {
         exact score could plausibly be anywhere from roughly 65% to 73% (a 95%
         confidence interval). So on exact keys, it’s on par with Korzeniowski
         and Widmer’s network and every version of Mixed In Key, and clearly
-        ahead of rekordbox 7 and my classical estimator.
+        ahead of rekordbox 7.1.2 and my classical estimator.
       </p>
       <p>
-        The odd one out is the 2015 rekordbox. On exact keys it’s within reach,
+        The odd one out is rekordbox 3.2.2, from 2015. On exact keys it’s within reach,
         but on the weighted score it’s clearly ahead, and the last column shows
         why: when it’s wrong, it’s almost always wrong by a neighbor. Only 6.8%
         of its answers are unrelated to the right key, while the network, like
@@ -876,7 +881,7 @@ export const story: Story = {
         <a href="https://doi.org/10.5281/zenodo.4153506">GiantSteps+</a>, and
         for 30 of the network’s 83 unrelated answers, the new label is exactly
         the key the network gave. On the 450 tracks GiantSteps+ gives one clear
-        key, the network scores 86.2%. Nobody has scored the 2015 rekordbox
+        key, the network scores 86.2%. Nobody has scored rekordbox 3.2.2
         against GiantSteps+, though, so I can’t tell how much of its lead is in
         the labels.
       </p>
@@ -1154,7 +1159,7 @@ export const story: Story = {
           Sommer,{" "}
           <a href="https://github.com/a1ex90/MusicalKeyCNN">MusicalKeyCNN</a>,
           GitHub. A key network inspired by Korzeniowski and Widmer’s; its README
-          scores Mixed In Key 8.3 and rekordbox 7 on GiantSteps Key.
+          scores Mixed In Key 8.3 and rekordbox 7.1.2 on GiantSteps Key.
         </li>
       </ul>
       <h3>Tried, not shipped</h3>
