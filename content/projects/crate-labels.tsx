@@ -784,10 +784,10 @@ export const story: Story = {
         its own.
       </p>
       <p>
-        For the final score, the network was tested once on GiantSteps Key (
-        <a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>
-        ), a different set from GiantSteps-MTG Key: 604 Beatport previews it
-        never trained on, though earlier versions were scored on it too. It
+        For the final score, the network was tested once on GiantSteps Key{" "}
+        (<a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>),
+        a different set from GiantSteps-MTG Key: 604 Beatport previews it never
+        trained on, though earlier versions were scored on it too. It
         named 69.0% of the keys exactly.{" "}
         <a href="https://web.archive.org/web/20240715181744/https://www.music-ir.org/mirex/wiki/2017:Audio_Key_Detection">
           MIREX
@@ -796,16 +796,22 @@ export const story: Story = {
         relative key, and 0.2 for the parallel key. On that, the network scored
         75.4. On the same set, Korzeniowski and Widmer report 67.9% and 74.6 for
         their own network. When Knees and colleagues published the set in 2015,
-        they also tested DJ software: Mixed In Key 7 scored 67.2% and 74.6, and
-        rekordbox 71.9% and 79.6. An earlier version of my classical estimator,
-        on its own, scored 57.9%.
+        they also tested the DJ software of the day: Mixed In Key 7 scored 67.2%
+        and 74.6, and rekordbox 71.9% and 79.6. Newer versions have been tested
+        on it since, and the table in the{" "}
+        <a href="https://github.com/a1ex90/MusicalKeyCNN">MusicalKeyCNN</a>{" "}
+        project has Mixed In Key 8.3 at 69.4% and 75.7, and rekordbox 7.12 at
+        only 56.8% and 65.5. An earlier version of my classical estimator, on
+        its own, scored 57.9%.
       </p>
       <p>
         Before anyone gets too excited: with only 604 tracks, the network’s true
         exact score could plausibly be anywhere from roughly 65% to 73% (a 95%
-        confidence interval). So on exact keys, it’s on par with all of these
-        except the classical estimator, and on the weighted score, even the 2015
-        rekordbox is clearly ahead.
+        confidence interval). So on exact keys, it’s on par with Korzeniowski
+        and Widmer’s network and both versions of Mixed In Key, and clearly
+        ahead of rekordbox 7.12 and my classical estimator. The odd one out is
+        the 2015 rekordbox: it’s on par on exact keys, but on the weighted score
+        it’s clearly ahead, and I haven’t caught it yet.
       </p>
       <p>
         More than half of the mistakes land on closely related keys. With the
@@ -1066,6 +1072,12 @@ export const story: Story = {
             MIREX 2017 Audio Key Detection
           </a>
           . The weighted score.
+        </li>
+        <li>
+          Sommer,{" "}
+          <a href="https://github.com/a1ex90/MusicalKeyCNN">MusicalKeyCNN</a>,
+          GitHub. A key network inspired by Korzeniowski and Widmer’s; its README
+          scores Mixed In Key 8.3 and rekordbox 7.12 on GiantSteps Key.
         </li>
       </ul>
       <h3>Tried, not shipped</h3>
