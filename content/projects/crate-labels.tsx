@@ -326,11 +326,12 @@ export const story: Story = {
       </p>
       <p>
         Exact compared to what, though? I didn’t want some abstract “true”
-        tempo; I wanted the number a DJ sees on the decks. As it happens, about
-        8,500 tracks in my library, mostly hardcore, jungle, drum & bass, hip
-        hop, breaks, techno, and house, already had beat grids from rekordbox 7,
-        whose analysis is what the CDJs display. Those grids became my answer
-        key.
+        tempo; I wanted the number a DJ sees on the decks, and the decks show
+        whatever rekordbox worked out. My rekordbox 7 collection holds 10,780
+        tracks (the whole archive is about 25,000 audio files). About 8,500 of
+        them, mostly hardcore, jungle, drum & bass, hip hop, breaks, techno,
+        and house, have a beat grid with one steady tempo, and those grids
+        became my answer key.
       </p>
       <p>
         Getting the number precise turned out to be the easy part. The hard part
