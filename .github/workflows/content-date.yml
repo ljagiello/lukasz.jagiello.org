@@ -53,14 +53,19 @@ jobs:
             echo "  home: \"$home\","
             echo "  // site.ts and work.tsx"
             echo "  work: \"$work\","
-            echo "  // Each project page: site.ts, its own file in projects/ and its picture"
+            echo "  // Each project page: site.ts, its own file in projects/ and its pictures"
             echo "  projects: {"
             # One per write-up file; index.ts is the list, not a page. The
-            # picture is public/img/<slug>.<ext>; a project without one
-            # leaves the pattern unmatched, which git simply ignores.
+            # main picture is public/img/<slug>.<ext>; a project without one
+            # leaves the pattern unmatched, which git simply ignores. Any
+            # other picture or clip the write-up shows is found by its
+            # /img/... path in the file.
             for file in content/projects/*.tsx; do
               slug=$(basename "$file" .tsx)
-              echo "    \"$slug\": \"$(stamp content/site.ts "$file" public/img/"$slug".*)\","
+              pictures=$(grep -oE '/img/[A-Za-z0-9._-]+' "$file" | sed 's#^#public#' | sort -u)
+              # Unquoted on purpose: one path per word.
+              # shellcheck disable=SC2086
+              echo "    \"$slug\": \"$(stamp content/site.ts "$file" public/img/"$slug".* $pictures)\","
             done
             echo "  },"
             echo "};"
