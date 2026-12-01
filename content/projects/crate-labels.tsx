@@ -196,13 +196,13 @@ export const story: Story = {
       <p>
         crate-labels is a web app that prints DJ labels for vinyl records.
         You look a record up on Discogs, it lays out the tracks, and it adds
-        each track’s tempo (BPM) and musical key, which it works out from
-        audio you play to it or open as a file. The labels print on Bluetooth thermal label
-        printers, or on any printer through the browser’s print dialog. It’s
+        each track’s tempo (BPM) and musical key, which it calculates from
+        audio you play or load from a file. The labels print on Bluetooth
+        thermal label printers, or on any printer through the browser’s print dialog. It’s
         free at <a href="https://crate.jagiello.dev/">crate.jagiello.dev</a>.
       </p>
       <p>
-        When you dig through a crate, you want to read a record’s tempo and
+        When you’re digging through a crate, you want to read a record’s tempo and
         key off the sleeve, without pulling it out and playing it. DJ
         software works them out for digital files, but a record on the shelf
         has only what’s printed on it. So the labels carry the track
@@ -241,7 +241,7 @@ export const story: Story = {
       <p>
         The BPM and the key are worked out in the browser, from a file, a
         recording, or whatever you play into a microphone or line-in, and the
-        audio is never uploaded. Both turned out to be harder than they look,
+        audio is never uploaded. Both turned out to be harder than they might seem,
         so the rest of this page explains how they work and which research
         papers shaped them.
       </p>
@@ -291,7 +291,7 @@ export const story: Story = {
         </li>
         <li>
           <strong>Choose the octave.</strong> Each candidate is described by
-          68 measurements, its features. A linear model weighs them and adds
+          68 measurements, called features. A linear model weighs them and adds
           them up, and the highest total wins. A softmax turns the totals into
           shares that add up to 100%, and the winner’s share is the confidence
           the app shows. The weights were learned from about 5,900 of the
@@ -340,7 +340,7 @@ export const story: Story = {
           measurement: real music blurs both views.
         </figcaption>
       </figure>
-      <p>The other features each come at the octave from another side:</p>
+      <p>Each of the other features approaches the octave from a different angle:</p>
       <ul>
         <li>
           <strong>Bars and three-against-two.</strong> The autocorrelation is
@@ -407,13 +407,13 @@ export const story: Story = {
         Those figures leave out 8 tracks where rekordbox’s grid sits at half
         the tempo DJs count; with them, it was 93.1%, up from 91.8%. The set has
         fewer of the hardest tempos than my library, so these numbers are a
-        little kind; the gain is what counts. On 30-second clips it was
+        little generous; the improvement is what counts. On 30-second clips it was
         92.9%. In the browser, the estimator takes under a second for a
         6-minute track.
       </p>
       <p>
-        Afterwards, an audit by audio fingerprint, in the style of Haitsma
-        and Kalker (2002), found that 116 of the test tracks were copies of
+        Later, an audio-fingerprint audit in the style of Haitsma and Kalker
+        (2002) found that 116 of the test tracks were copies of
         recordings the model had trained on, and that the cross-validation
         folds shared copies too. I had kept copies together by matching their
         tags, but most of my FLACs have no artist tag, so an untagged FLAC
@@ -448,7 +448,7 @@ export const story: Story = {
         and a step that fits a precise tempo to their beats.
       </p>
       <p>
-        The telling number: if half or double counts as right, Percival and
+        The most revealing number: if half or double counts as right, Percival and
         Tzanetakis’s estimator is exact 97.7% of the time, just ahead of
         crate-labels’ 97.5%. With that fitting step added, it finds the
         pulse just as precisely; what it misses is the octave a DJ would
@@ -485,7 +485,7 @@ export const story: Story = {
         (1999) later took the algorithm apart and proposed better profiles.
       </p>
       <p>
-        Those methods were made for the notes in a score. Audio first has to
+        Those methods were designed for the notes in a score. Audio first has to
         be turned into pitch classes, and crate-labels does that in the
         manner of Emilia Gómez’s Harmonic Pitch Class Profile (2006). Each
         step fixes a specific problem:
@@ -591,7 +591,7 @@ export const story: Story = {
           </details>
         </div>
         <figcaption>
-          What a key sounds like, in numbers, shifted to C and scaled to add
+          What a musical key looks like in numbers, shifted to C and scaled to add
           up to 100%. Orange is how well listeners rated each tone in a key.
           Blue is how much of each pitch class crate-labels hears in the dance
           tracks of GiantSteps-MTG Key, averaged over the tracks. Major keys
@@ -604,7 +604,7 @@ export const story: Story = {
 
       <h2>The key network</h2>
       <p>
-        Learned models read keys better. The one crate-labels runs follows
+        A neural network reads keys more accurately. The one crate-labels runs follows
         Filip Korzeniowski and Gerhard Widmer’s “Genre-agnostic key
         classification with convolutional neural networks” (2018). It treats
         a spectrogram, at five slices a second, like a picture, and runs it
@@ -653,12 +653,12 @@ export const story: Story = {
         and 79.6. An earlier version of my classical estimator, on its own,
         scored 57.9%. With only 604 tracks, the network’s true exact score
         could plausibly be anywhere from roughly 65% to 73% (a 95% confidence
-        interval), so on exact keys it’s level with all of these except the
+        interval), so on exact keys it’s on par with all of these except the
         classical estimator. On the weighted score, even the 2015 rekordbox
         is clearly ahead.
       </p>
       <p>
-        More than half of the mistakes are closely related keys. With the
+        More than half of the mistakes land on closely related keys. With the
         previous weights, the last ones measured this way, 7.6% of answers
         were a fifth away and 7.0% the relative key, both neighbors on the
         wheel, and 3.6% were the parallel key. So the app offers the fifths
@@ -670,7 +670,7 @@ export const story: Story = {
       <p>
         Two ideas didn’t make it: self-supervised pre-training on unlabeled
         audio from my library, after STONE (Kong et al., 2024), and
-        distilling two networks into one. Neither beat the network in use
+        distilling two networks into one. Neither beat the current network
         by enough to be worth it.
       </p>
 
