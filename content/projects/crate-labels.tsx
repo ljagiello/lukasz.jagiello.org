@@ -606,19 +606,18 @@ export const story: Story = {
       <p>
         The network was scored once on GiantSteps Key (Knees et al., 2015), a
         different set from GiantSteps-MTG Key: 604 Beatport previews it never
-        trained on. Earlier versions were scored on it too. It got 69.0% of
-        keys exactly right. With only 604 tracks, the true figure could
-        plausibly be anywhere from 65.6% to 73.0% (the 95% confidence
-        interval), a range that covers every other system below except the
-        classical estimator. MIREX, the research community’s yearly evaluation, gives full
-        credit for the right key, half for a fifth away, 0.3 for the relative
-        key, and 0.2 for the parallel key; on that score the network got
-        75.4. Korzeniowski and Widmer report 67.9% and 74.6 for their network
-        on the same set. When Knees and colleagues published the set in
-        2015, they also measured DJ software on it: Mixed In Key got 67.2% of
-        its keys right and rekordbox 71.9%, so the best DJ software was
-        already ahead then. An earlier version of the classical estimator, on
-        its own, got 57.9%.
+        trained on, though earlier versions were scored on it too. It got
+        69.0% of keys exactly right. MIREX, the research community’s yearly
+        evaluation, gives full credit for the right key, half for a fifth
+        away, 0.3 for the relative key, and 0.2 for the parallel key; on that
+        score the network got 75.4. On the same set, Korzeniowski and Widmer
+        report 67.9% and 74.6 for their own network, and when Knees and
+        colleagues published the set in 2015, Mixed In Key got 67.2% of its
+        keys right and rekordbox 71.9%. An earlier version of my classical
+        estimator, on its own, got 57.9%. With only 604 tracks, though, the
+        network’s true figure could plausibly be anywhere from 65.6% to 73.0%
+        (the 95% confidence interval), so apart from the classical estimator,
+        these differences are within the noise.
       </p>
       <p>
         More than half of the mistakes are closely related keys. With the
