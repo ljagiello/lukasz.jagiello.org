@@ -62,7 +62,8 @@ jobs:
             # /img/... path in the file.
             for file in content/projects/*.tsx; do
               slug=$(basename "$file" .tsx)
-              pictures=$(grep -oE '/img/[A-Za-z0-9._-]+' "$file" | sed 's#^#public#' | sort -u)
+              # A page without pictures matches nothing, which isn't an error.
+              pictures=$(grep -oE '/img/[A-Za-z0-9._-]+' "$file" | sed 's#^#public#' | sort -u || true)
               # Unquoted on purpose: one path per word.
               # shellcheck disable=SC2086
               echo "    \"$slug\": \"$(stamp content/site.ts "$file" public/img/"$slug".* $pictures)\","
