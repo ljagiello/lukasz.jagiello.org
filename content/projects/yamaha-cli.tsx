@@ -10,36 +10,38 @@ export const story: Story = {
   body: () => (
     <>
       <p>
-        Yamaha’s network-connected receivers expose an HTTP API, the same one
-        used by the MusicCast mobile app. yamaha-cli turns that API into
-        simple terminal commands for controlling power, volume, inputs, sound
-        modes, radio, and streaming. I built and tested it with an RX-V583,
-        and it should work with any MusicCast-compatible receiver.
+        Yamaha’s network-connected receivers come with a phone app, MusicCast,
+        and behind it is an HTTP API. Wouldn’t it be nicer to turn the receiver
+        on or switch inputs from a terminal, or from a script, instead of
+        reaching for your phone?
       </p>
       <p>
-        I wanted something that was easy to script and didn’t require knowing
-        the receiver’s IP address. On first run, the tool scans the local
-        network, discovers the receiver, and saves it under a name you choose.
-        If the receiver’s IP address changes later, yamaha-cli automatically
-        finds it again and updates its configuration. Output is formatted as a
-        readable table in the terminal and switches to JSON when piped into
-        another program.
+        That’s yamaha-cli. It turns the same API the MusicCast app uses into
+        simple commands for power, volume, inputs, sound modes, radio, and
+        streaming. I built and tested it with an RX-V583, and it should work
+        with any MusicCast-compatible receiver.
       </p>
       <p>
-        Beyond basic control, it can synchronize playback across receivers in
-        different rooms, stream state changes in real time, and communicate
-        with older Yamaha receivers using their legacy text-based protocol. It
-        also includes an agent skill that lets AI assistants control the
-        receiver using natural language. For example, you can ask an
-        assistant to turn on the receiver and switch to HDMI 2, and it knows
-        which commands to execute.
+        I wanted it to be easy to script, and that meant not having to know the
+        receiver’s IP address. The first time you run it, it scans your local
+        network, finds the receiver, and saves it under a name you choose. If
+        the address changes later, yamaha-cli finds the receiver again and
+        updates its configuration. In a terminal, it prints a readable table;
+        piped into another program, it switches to JSON.
       </p>
       <p>
-        One important security consideration: Yamaha’s protocol has neither
-        authentication nor encryption. Anyone with access to your local
-        network can control the receiver. This is a limitation of Yamaha’s
-        protocol, not something a client can fix. Don’t expose your receiver
-        directly to the internet.
+        Beyond the basics, it can sync playback across receivers in different
+        rooms, stream state changes as they happen, and talk to older Yamaha
+        receivers over their legacy text-based protocol. It also comes with an
+        agent skill, so you can ask an AI assistant to turn on the receiver and
+        switch to HDMI 2, and it knows which commands to run.
+      </p>
+      <p>
+        One important security note: Yamaha’s protocol has neither
+        authentication nor encryption, so anyone on your local network can
+        control the receiver. That’s a limitation of the protocol, not
+        something a client can fix. Don’t expose your receiver directly to the
+        internet.
       </p>
     </>
   ),

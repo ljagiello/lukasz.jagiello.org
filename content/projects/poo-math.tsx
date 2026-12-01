@@ -16,32 +16,32 @@ export const story: Story = {
   body: () => (
     <>
       <p>
-        Poo Math plans the least glamorous part of Burning Man. If you’re
-        camping in an RV, you can’t dump wastewater on the playa, so every
-        gallon of water you use ends up in your gray or black tank until a
-        pump-out truck comes along. Run out of capacity halfway through the
-        week, and you have a very real problem.
+        Here’s the least glamorous part of Burning Man. If you’re camping in an
+        RV, you can’t dump wastewater on the playa, so every gallon of water you
+        use ends up in your gray or black tank until a pump-out truck comes
+        along. Run out of room halfway through the week, and you have a very
+        real problem.
       </p>
       <p>
-        You enter details about your RV, who’s staying in it, when everyone
-        arrives and leaves, and how you use water. Poo Math models showers,
-        sinks, and toilet usage day by day, then calculates how many pump-outs
-        and fresh-water refills you’ll need and approximately when they’ll be
-        necessary. Since no two weeks on the playa go exactly as planned, it
-        also simulates 1,000 randomized versions of your week to show how
-        much those dates might shift.
+        Poo Math plans for it. You enter your RV, who’s staying in it, when
+        everyone arrives and leaves, and how you use water. It models showers,
+        sinks, and toilet use day by day, then works out how many pump-outs and
+        fresh-water refills you’ll need, and roughly when.
       </p>
       <p>
-        It also estimates the risk of your tanks overflowing if rain turns the
-        playa into mud and pump-out trucks can no longer reach your camp.
+        Of course, no two weeks on the playa go exactly to plan. So Poo Math
+        also simulates 1,000 randomized versions of your week, to show how far
+        those dates might shift. And since rain can turn the playa into mud
+        that pump-out trucks can’t get through, it estimates the risk of your
+        tanks overflowing while you wait.
       </p>
       <p>
-        Once the calculations are done, Poo Math generates a response you can
-        paste directly into your camp’s RV survey. It’s free at{" "}
-        <a href="https://poomath.com/">poomath.com</a>, with presets for
-        common rental RVs and trailers, plus a few practical guides covering
-        things like actual RV tank capacities and how much water one person
-        typically uses on the playa.
+        Once the math is done, Poo Math writes a reply you can paste straight
+        into your camp’s RV survey. It’s free at{" "}
+        <a href="https://poomath.com/">poomath.com</a>, with presets for common
+        rental RVs and trailers, plus a few practical guides, such as how much
+        your RV’s tanks really hold and how much water one person typically
+        uses on the playa.
       </p>
     </>
   ),

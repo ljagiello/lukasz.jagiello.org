@@ -11,38 +11,47 @@ export const story: Story = {
   body: () => (
     <>
       <p>
-        CTFs (Capture The Flag competitions) are hacking competitions where
-        players race to exploit deliberately vulnerable systems and recover
-        hidden flags. Challenges cover everything from web applications and
-        compiled binaries to cryptography and digital forensics.
+        In a CTF (Capture The Flag) competition, you race to exploit
+        deliberately vulnerable systems and recover the flags hidden in them.
+        The challenges cover everything from web applications and compiled
+        binaries to cryptography and digital forensics, and a big part of
+        solving one is knowing where to start.
       </p>
       <p>
         ctf-skills teaches AI coding agents like Claude Code and Codex to
-        approach these challenges the way an experienced CTF player would:
-        what to look at first, which tools to use, and which techniques are
-        likely to pay off.
+        approach these challenges the way an experienced CTF player would: what
+        to look at first, which tools to use, and which techniques are likely
+        to pay off.
       </p>
       <p>
-        The project is a collection of skills, each focused on a different
-        type of challenge, built using the open Agent Skills format. This
-        means any compatible agent can use them. A coordinating skill analyzes
-        each new challenge, identifies its type, and delegates it to the
-        appropriate specialist. Other skills help the agent find and learn
-        from existing writeups when it gets stuck, then document its own
-        solution once it finds the flag.
+        So how does that work? It’s a collection of skills, each focused on one
+        type of challenge, written in the open Agent Skills format, so any agent
+        that supports the format can use them. A coordinating skill looks at
+        each new challenge, works out what kind it is, and hands it to the
+        right specialist. When the agent gets stuck, other skills help it find
+        and learn from existing writeups, and once it has the flag, they help
+        it document its own solution.
       </p>
       <p>
-        The part I care about most is measuring whether these skills actually
-        make a difference. The repository includes an evaluation suite that
-        tests three things: whether the agent selects the right skill for a
-        challenge, whether it follows the rules defined by a skill even when
-        prompted to cut corners, and whether having the skills improves its
-        success rate on small, offline challenges compared to working without
-        them.
+        The part I care about most, though, is whether any of this actually
+        makes a difference. It’s easy to write advice that sounds helpful; it’s
+        harder to show that an agent does better with it. So the repository
+        includes an evaluation suite that tests three things:
       </p>
+      <ul>
+        <li>whether the agent picks the right skill for a challenge,</li>
+        <li>
+          whether it follows a skill’s rules even when the prompt pushes it to
+          cut corners, and
+        </li>
+        <li>
+          whether it solves more small, offline challenges with the skills than
+          without them.
+        </li>
+      </ul>
       <p>
-        The project is open source under the MIT license, and I maintain it
-        in my spare time. If it saves your team hours during a competition or
+        ctf-skills is open source under the MIT license, and I maintain it in my
+        spare time. If it saves your team hours during a competition or a
         security assessment, consider{" "}
         <a href="https://github.com/sponsors/ljagiello">
           sponsoring it on GitHub
