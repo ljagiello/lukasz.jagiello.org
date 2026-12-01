@@ -194,37 +194,37 @@ export const story: Story = {
   body: () => (
     <>
       <p>
-        crate-labels is a web app that prints DJ labels for vinyl records.
-        You look a record up on Discogs, it lays out the tracks, and it adds
-        each track’s tempo (BPM) and musical key, which it calculates from
-        audio you play or load from a file. The labels print on Bluetooth
-        thermal label printers, or on any printer through the browser’s print dialog. It’s
-        free at <a href="https://crate.jagiello.dev/">crate.jagiello.dev</a>.
+        When you’re digging through a crate, you want to read a record’s tempo
+        and key right off the sleeve, without pulling it out and playing it. DJ
+        software has worked both out for digital files for years, but a record
+        on the shelf knows only what’s printed on it.
       </p>
       <p>
-        When you’re digging through a crate, you want to read a record’s tempo and
-        key off the sleeve, without pulling it out and playing it. DJ
-        software works them out for digital files, but a record on the shelf
-        has only what’s printed on it. So the labels carry the track
-        positions, the BPM, and the key, and optionally a QR code that opens
-        the record’s Discogs page.
+        So I built crate-labels, a web app that prints DJ labels for vinyl. You
+        look a record up on Discogs, and it lays out the tracks and adds each
+        track’s tempo (BPM) and musical key, which it calculates from audio you
+        play or load from a file. A label carries the track positions, the BPM,
+        the key, and, if you like, a QR code that opens the record’s Discogs
+        page. It prints on Bluetooth thermal label printers, or on any printer
+        through the browser’s print dialog, and it’s free at{" "}
+        <a href="https://crate.jagiello.dev/">crate.jagiello.dev</a>.
       </p>
 
       <h2>How a label gets made</h2>
       <p>
         You sign in with your Discogs account, then search, paste a Discogs
         link, or pick a record from your collection. The release fills in the
-        artist, title, label, catalog number, year, styles, and tracks, and
-        everything stays editable. Besides DJ labels for one track or a whole
-        track list, there are price tags, 7-inch center labels, and spine
-        strips.
+        artist, title, label, catalog number, year, styles, and tracks, and you
+        can edit all of it. Besides DJ labels for a single track or a whole
+        track list, the app also makes price tags, 7-inch center labels, and
+        spine strips.
       </p>
       <p>
         I wrote the label engine in Go and compile it to WebAssembly with
-        TinyGo, so the preview is the exact bitmap the printer gets: 640 × 560
-        dots at 203 dpi for the label above. In Chrome and Edge, Web
-        Bluetooth sends it straight to Phomemo, Munbyn, and Clabel label
-        printers; that part is still in beta. Any other printer works through
+        TinyGo, so what you see in the preview is exactly the bitmap the printer
+        gets: 640 × 560 dots at 203 dpi for the label above. In Chrome and Edge,
+        Web Bluetooth sends it straight to Phomemo, Munbyn, and Clabel label
+        printers; that part is still in beta. Every other printer goes through
         the print dialog, at the label’s exact size.
       </p>
       <figure className="project-figure">
@@ -234,144 +234,157 @@ export const story: Story = {
           sizes={figureSizes}
         />
         <figcaption>
-          The track list under the preview. The ♩ button beside each BPM opens
+          The track list under the preview. The ♩ button next to each BPM opens
           tempo and key detection for that track. Release data from Discogs.
         </figcaption>
       </figure>
       <p>
-        The BPM and the key are worked out in the browser, from a file, a
+        The BPM and the key are worked out right in the browser, from a file, a
         recording, or whatever you play into a microphone or line-in, and the
-        audio is never uploaded. Both turned out to be harder than they might seem,
-        so the rest of this page explains how they work and which research
-        papers shaped them.
+        audio is never uploaded. Both turned out to be a lot harder than they
+        look. The rest of this page is the story of how they work, what didn’t,
+        and which research papers helped along the way.
       </p>
 
       <h2>Tempo: the number a DJ sees</h2>
       <p>
-        A label needs more precision than research papers ask for. Papers
-        usually count a tempo as right when it’s within 4% of the reference,
-        which at 174 BPM is 7 BPM either way. A label that’s 7 BPM off is
-        simply wrong, so on this page an answer counts as exact only within
-        0.25 BPM. The reference is what a DJ sees on the decks: the beat grids
-        rekordbox 7 worked out for about 8,500 tracks in my library, mostly
-        hardcore, jungle, drum & bass, hip hop, breaks, techno, and house.
+        Tempo detection sounds like a solved problem: there are decades of
+        research papers on it, and every piece of DJ software does it. But the
+        papers grade on a generous curve. A tempo usually counts as right if
+        it’s within 4% of the reference, and at 174 BPM, that’s 7 BPM either
+        way. A label that’s 7 BPM off is simply wrong, so I set a much stricter
+        bar: on this page, an answer counts as exact only if it’s within 0.25
+        BPM.
       </p>
       <p>
-        The harder problem is the octave error: answering 87 when the right
-        answer is 174, a factor of two off. (The word comes from pitch, where
-        doubling the frequency takes a note up an octave.) Drum & bass is
-        counted at 174 BPM, not 87, and hip hop at 90, not 180. That’s a
-        convention, and the audio alone often doesn’t settle it: a breakbeat
-        tends to repeat every two beats, so its strongest repetition is at half
-        the tempo DJs count. Finding the pulse is the easy part; picking the
-        number a DJ would count is the hard one.
+        Exact compared to what, though? I didn’t want some abstract “true”
+        tempo; I wanted the number a DJ sees on the decks. As it happens, about
+        8,500 tracks in my library, mostly hardcore, jungle, drum & bass, hip
+        hop, breaks, techno, and house, already had beat grids from rekordbox 7,
+        whose analysis is what the CDJs display. Those grids became my answer
+        key.
       </p>
-      <p>The estimator works in four steps:</p>
+      <p>
+        Getting the number precise turned out to be the easy part. The hard part
+        is the octave error: answering 87 when the right answer is 174, a factor
+        of two off. (The term is borrowed from pitch, where doubling the
+        frequency takes a note up an octave.) Drum & bass is counted at 174 BPM,
+        not 87, and hip hop at 90, not 180. That’s a convention, and the audio
+        alone often doesn’t settle it: a breakbeat tends to repeat every two
+        beats, so its strongest repetition sits at half the tempo DJs count.
+        Hearing the pulse is one thing; guessing which number a DJ would count
+        is another.
+      </p>
+      <p>So how does it work? The estimator I ended up with runs in four steps:</p>
       <ol>
         <li>
-          <strong>Hear the hits.</strong> The audio is cut into 100 slices a
-          second, and each slice is split into frequency bands, 12 per octave,
-          like the keys of a piano. That’s a spectrogram. From it comes an
-          onset envelope: a curve that jumps whenever a new sound starts, such
-          as a kick, a snare, or a new note. Following Böck and Widmer’s
-          SuperFlux (2013), each band is compared with the loudest neighboring
-          band a moment earlier, so a note that wobbles or slides doesn’t count
-          as a new hit. The envelope is split into lows (kick and bass, under
-          200 Hz), mids, and highs (hats and snare noise, over 2.5 kHz),
-          because they often pulse at different rates.
+          <strong>Hear the hits.</strong> First, the audio is cut into 100
+          slices a second, and each slice is split into frequency bands, 12 per
+          octave, like the keys of a piano. Line the slices up side by side and
+          you get a spectrogram. From it comes an onset envelope: a curve that
+          jumps whenever a new sound starts, such as a kick, a snare, or a new
+          note. A note that wobbles or slides can look like a string of new
+          hits, so, following Böck and Widmer’s SuperFlux (2013), each band is
+          compared with the loudest neighboring band a moment earlier. The
+          envelope is also split into lows (kick and bass, under 200 Hz), mids,
+          and highs (hats and snare noise, over 2.5 kHz), because they often
+          pulse at different rates.
         </li>
         <li>
-          <strong>Find what repeats.</strong> The envelope is compared with a
-          copy of itself, shifted later in time. When the shift is exactly one
-          beat, hits land on hits and the match is strong. That’s
-          autocorrelation. Every tempo from 40 to 300 BPM gets a score for how
-          well the track matches itself one, two, three, and four beats later,
-          and the best-scoring tempos, plus half and double the strongest
-          few, become the candidates.
+          <strong>Find what repeats.</strong> Next, the envelope is compared
+          with a copy of itself, shifted later in time. When the shift is
+          exactly one beat, hits land on hits and the match is strong; this
+          trick is called autocorrelation. Every tempo from 40 to 300 BPM gets a
+          score for how well the track matches itself one, two, three, and four
+          beats later, and the best-scoring tempos, plus half and double the
+          strongest few, become the candidates.
         </li>
         <li>
-          <strong>Choose the octave.</strong> Each candidate is described by
-          68 measurements, called features. A linear model weighs them and adds
-          them up, and the highest total wins. A softmax turns the totals into
-          shares that add up to 100%, and the winner’s share is the confidence
-          the app shows. The weights were learned from about 5,900 of the
-          rekordbox grids, with others held back for testing, using a
-          conditional logit: a standard model for picking one option from a
-          list, which learns to give the highest total to the candidate
-          rekordbox agrees with.
+          <strong>Choose the octave.</strong> Now for the tricky part: picking
+          one. Each candidate is described by 68 measurements, which
+          machine-learning people call features. A linear model weighs them and
+          adds them up, and the highest total wins. A softmax turns the totals
+          into shares that add up to 100%, and the winner’s share is the
+          confidence the app shows. The weights were learned from about 5,900 of
+          the rekordbox grids, with others held back for testing. The model is a
+          conditional logit, a standard way of picking one option from a list,
+          trained to give the highest total to the candidate rekordbox agrees
+          with.
         </li>
         <li>
-          <strong>Pin it down.</strong> Last, one fixed beat grid is laid over
-          the whole recording, and its tempo is nudged until the grid lines up
-          best with the hits. (In math terms, it maximizes a Fourier
+          <strong>Pin it down.</strong> Finally, one fixed beat grid is laid
+          over the whole recording, and its tempo is nudged until the grid lines
+          up best with the hits. (In math terms, it maximizes a Fourier
           transform, a measure of how much energy the envelope has at a given
-          frequency, at the beat frequency and its next three multiples.) On a steady track that resolves a few hundredths of a
-          BPM. Doing the same in overlapping 20-second windows shows whether
-          the tempo holds.
+          frequency, at the beat frequency and its next three multiples.) On a
+          steady track, that pins the tempo down to a few hundredths of a BPM.
+          Doing the same in overlapping 20-second windows shows whether the
+          tempo holds.
         </li>
       </ol>
 
       <h2>Choosing the octave</h2>
       <p>
-        Step 3 is where most of the work went, and where most of the papers
-        come in.
+        Step 3 is where most of the work went, and where most of the papers come
+        in.
       </p>
       <p>
-        The most basic idea is that two ways of measuring repetition make
-        opposite mistakes. Autocorrelation rewards half the tempo, because a
-        pattern that repeats every beat also repeats every two beats. A
-        Fourier transform, which measures how much energy the envelope has at
-        each frequency, does the opposite: a steady pulse has energy at the
-        beat frequency and its multiples, but none at half of it. Peeters
-        (2007) and Grosche, Müller, and Kurth (2010) point this out, so the
-        model gets both views, for each band, and the true tempo is where
-        they agree.
+        The starting point is an observation: two ways of measuring
+        repetition make opposite mistakes. Autocorrelation rewards half the tempo, because a
+        pattern that repeats every beat also repeats every two beats. A Fourier
+        transform does the opposite: a steady pulse has energy at the beat
+        frequency and its multiples, but none at half of it. Peeters (2007) and
+        Grosche, Müller, and Kurth (2010) point this out, so the model gets both
+        views for each band, and the true tempo is where they agree.
       </p>
       <figure className="project-figure">
         <div className="chart-frame">
           <TempoViews />
         </div>
         <figcaption>
-          Two views of the same ideal pulse at 174 BPM. Autocorrelation finds
-          it repeating every beat, but also every two, three, and four beats,
-          which read as 87, 58, and 43.5 BPM. The Fourier transform finds
+          Two views of the same idealized pulse at 174 BPM. Autocorrelation
+          finds it repeating every beat, but also every two, three, and four
+          beats, which read as 87, 58, and 43.5 BPM. The Fourier transform finds
           energy at the beat frequency and its multiples, 348 and 522 BPM, but
-          none at half of it. Only the true tempo is in both. A sketch, not a
-          measurement: real music blurs both views.
+          none at half of it. Only the true tempo shows up in both. It’s a
+          sketch, not a measurement: real music blurs both views.
         </figcaption>
       </figure>
-      <p>Each of the other features approaches the octave from a different angle:</p>
+      <p>The remaining features attack the octave problem from other angles:</p>
       <ul>
         <li>
           <strong>Bars and three-against-two.</strong> The autocorrelation is
           also read at 4 and 8 beats, at fractions of a beat, and at 1½ and 3
-          beats. Repetition at the length of a bar separates a beat from its
-          half and double, and the checks at 1½ and 3 beats catch readings
-          that are off by a factor of 3:2. This follows Böck and Davies (2020)
-          on bar-level context, and Böck, Krebs, and Widmer (2015) on the
-          extra peaks that syncopation leaves.
+          beats. Repetition at the length of a bar helps tell a beat from its
+          half and double, and the checks at 1½ and 3 beats catch readings that
+          are off by a factor of 3:2. This follows Böck and Davies (2020) on
+          bar-level context, and Böck, Krebs, and Widmer (2015) on the extra
+          peaks that syncopation leaves behind.
         </li>
         <li>
           <strong>How fast it feels.</strong> A small regression guesses the
           tempo from the onsets alone (how dense they are, which bands carry
           them, how even they are, and the shape of their autocorrelation)
-          without ever looking at a candidate, and each candidate’s distance
-          from that guess is a feature. The idea comes from Anders Elowsson
+          without ever looking at a candidate. Each candidate’s distance from
+          that guess becomes a feature. The idea comes from Anders Elowsson
           (2016), whose beat tracker steers its tempo with a speed estimate of
-          this kind. It can tell a drum & bass track whose strongest pulse is
-          at 87 BPM from hip hop at 90: the numbers are too close for tempo
-          alone to decide, but how busy the track sounds can.
+          this kind. It’s what tells a drum & bass track whose strongest pulse
+          is at 87 BPM from hip hop at 90: the numbers are too close for tempo
+          alone to decide, but how busy the track sounds can. Of the features
+          added in the latest round, this one mattered most.
         </li>
         <li>
-          <strong>What the record is.</strong> Discogs genres and styles imply
-          a tempo range: Drum n Bass 160–185, Happy Hardcore 160–190, Hip Hop
+          <strong>What the record is.</strong> Discogs genres and styles imply a
+          tempo range: Drum n Bass is 160–185, Happy Hardcore 160–190, Hip Hop
           80–105, and a specific style counts for more than a broad genre.
-          Hörschläger, Vogl, Böck, and Knees (2015) reduced octave errors in
-          electronic music with style information taken from Wikipedia. Here
-          the range is one more feature, weighed together with the audio. Its
-          weight was set by hand after testing it against deliberately wrong
-          styles, so a style settles ambiguous audio but doesn’t overrule
-          clear audio.
+          Hörschläger, Vogl, Böck, and Knees (2015) cut octave errors in
+          electronic music with style information taken from Wikipedia. Here the
+          range is just one more feature, weighed together with the audio. Its
+          weight was picked by hand after testing it against deliberately
+          scrambled styles. The lowest weight I tried scored best, but it moved
+          a few slow hardcore records from the tempo DJs count to rekordbox’s
+          half, so the weight went one notch up. Now a style settles ambiguous
+          audio but doesn’t overrule clear audio.
         </li>
       </ul>
       <figure className="project-figure project-figure-narrow">
@@ -383,157 +396,166 @@ export const story: Story = {
         <figcaption>
           Detection from a file: 4-Mega’s Drop This, a 1992 breakbeat hardcore
           12″. Its styles make 125–200 BPM the preferred range, and half and
-          double are one click away. The key reads 2A in Camelot notation,
-          explained below, with its neighbors on the wheel as alternatives.
+          double are one click away. The key reads 2A in Camelot notation (more
+          on that below), with its neighbors on the wheel as alternatives.
         </figcaption>
       </figure>
 
       <h2>How well the tempo works</h2>
       <p>
-        Every idea was tested the same way. A change had to beat the previous
-        version on tracks it hadn’t learned from: the tracks were split into
-        five parts, and the model was trained on four and tested on the
-        fifth, five times over. That’s cross-validation. For the final model,
-        a separate test set and the rule for what would count as a win were
-        written down before it was scored, and it was scored once. The ideas
-        came from about 80 tempo papers, and most didn’t survive. Some added
-        next to nothing, such as training on time-stretched copies, snapping
-        answers to whole numbers, and features for the kick–snare backbeat.
+        With this many knobs, it’s easy to fool yourself, so every idea had to
+        pass the same test. A change had to beat the previous version on tracks
+        it hadn’t learned from: the tracks were split into five parts, and the
+        model was trained on four and tested on the fifth, five times over.
+        (That’s called cross-validation.) The ideas came from about 80 tempo
+        papers, and most of them didn’t survive. Some added next to nothing:
+        training on time-stretched copies, snapping answers to whole numbers,
+        features for the kick–snare backbeat. One change would have scored 0.61
+        percentage points higher, but only by folding every tempo above 180 to
+        half, the way rekordbox does. A gabber record belongs on a label at 200,
+        not 100, so that one was out too.
       </p>
       <p>
-        On that test set, on whole tracks and with styles, 94.0% of answers
-        were exact, up from 92.7% for the previous version. The styles came
-        from the files’ genre tags, which are noisier than Discogs styles.
-        Those figures leave out 8 tracks where rekordbox’s grid sits at half
-        the tempo DJs count; with them, it was 93.1%, up from 91.8%. The set has
-        fewer of the hardest tempos than my library, so these numbers are a
-        little generous; the improvement is what counts. On 30-second clips it was
-        92.9%. In the browser, the estimator takes under a second for a
+        For the final model, I wrote down a separate test set and the rule for
+        what would count as a win before scoring it, and then scored it exactly
+        once. On that test set, on whole tracks and with styles, 94.0% of
+        answers were exact, up from 92.7% for the previous version. The styles
+        came from the files’ genre tags, which are noisier than Discogs styles.
+        Those figures leave out 8 tracks where rekordbox’s grid sits at half the
+        tempo DJs count; with them, it was 93.1%, up from 91.8%. The test set
+        has fewer of the hardest tempos than my library, so these numbers are a
+        little generous; the improvement is what counts. On 30-second clips, it
+        was 92.9%. In the browser, the whole thing takes under a second for a
         6-minute track.
       </p>
       <p>
-        Later, an audio-fingerprint audit in the style of Haitsma and Kalker
-        (2002) found that 116 of the test tracks were copies of
-        recordings the model had trained on, and that the cross-validation
+        Then came the awkward part: an audio-fingerprint audit in the style of
+        Haitsma and Kalker (2002) found that 116 of the test tracks were copies
+        of recordings the model had trained on, and that the cross-validation
         folds shared copies too. I had kept copies together by matching their
-        tags, but most of my FLACs have no artist tag, so an untagged FLAC
-        never matched the tagged MP3 of the same release. With the copies removed, the new
-        model still beat the old one on the test set, 93.7% to 92.1%.
+        tags, but most of my FLACs have no artist tag, so an untagged FLAC never
+        matched the tagged MP3 of the same release. With the copies removed, the
+        new model still beat the old one on the test set, 93.7% to 92.1%. Phew.
       </p>
       <p>
-        I mostly use the app with records played through a turntable, so I
-        also ran 300 of the tracks through a simulated one: a slightly fast
-        platter, wow and flutter, a narrowed band, noise, and crackle. In
-        cross-validation, with the copies dropped from the scoring (the
-        models weren’t retrained without them), 85.8% of whole tracks were
-        exact, up from 81.3%. On 30-second clips the gain, from 77.2% to 80.1%, is too small
-        to be sure of.
+        I mostly use the app with records played on a turntable, so I also ran
+        300 of the tracks through a simulated one: a slightly fast platter, wow
+        and flutter, a narrowed frequency band, noise, and crackle. In
+        cross-validation, with the copies dropped from the scoring (the models
+        weren’t retrained without them), 85.8% of whole tracks were exact, up
+        from 81.3%. On 30-second clips, the gain, from 77.2% to 80.1%, is too
+        small to be sure of.
       </p>
       <p>
-        I also ran other methods on an older set of 600 tracks. That set
-        flatters crate-labels: it was used to tune the previous version, and
-        it was never checked for copies of training recordings. Agreeing with
-        rekordbox’s octave to within a quarter of a BPM also isn’t what these
-        methods were built for. crate-labels scored 95.2% on whole tracks and
-        94.3% on 30-second clips. The small model of Beat This (Foscarin,
-        Schlüter, and Widmer, 2024), a neural network that finds beats,
-        scored 80.8% when I took the tempo from the beats it found in the
+        Beating my own previous version doesn’t prove much, so I also ran other
+        methods on an older set of 600 tracks. Fair warning: that set flatters
+        crate-labels. It was used to tune the previous version, and it was never
+        checked for copies of training recordings. Agreeing with rekordbox’s
+        octave to within a quarter of a BPM also isn’t what these methods were
+        built for. With that out of the way: crate-labels scored 95.2% on whole
+        tracks and 94.3% on 30-second clips. The small model of Beat This
+        (Foscarin, Schlüter, and Widmer, 2024), a neural network that finds
+        beats, scored 80.8% when I took the tempo from the beats it found in the
         same clips, with no styles. Its octave was usually right, 92% of the
-        time within the usual 4%, but about one answer in nine was a BPM or
-        so off, which is wrong on a label. On whole tracks, Davies and
-        Plumbley’s beat tracker (2007), in the Queen Mary implementation with
-        Mixxx’s grid fit, scored 81.2%; Percival and Tzanetakis’s tempo
-        estimator (2014) 71.7%; and Ellis’s dynamic-programming beat tracker
-        (2007), in librosa, 68.5%. Those three were given the record’s styles
-        and a step that fits a precise tempo to their beats.
+        time within the usual 4%, but about one answer in nine was a BPM or so
+        off, which is wrong on a label. On whole tracks, Davies and Plumbley’s
+        beat tracker (2007), in the Queen Mary implementation with Mixxx’s grid
+        fit, scored 81.2%; Percival and Tzanetakis’s tempo estimator (2014),
+        71.7%; and Ellis’s dynamic-programming beat tracker (2007), in librosa,
+        68.5%. Those three got the record’s styles and a step that fits a
+        precise tempo to their beats.
       </p>
       <p>
-        The most revealing number: if half or double counts as right, Percival and
-        Tzanetakis’s estimator is exact 97.7% of the time, just ahead of
-        crate-labels’ 97.5%. With that fitting step added, it finds the
-        pulse just as precisely; what it misses is the octave a DJ would
-        count. About half of crate-labels’ own
-        remaining errors are octave errors too, mostly at the extremes: tracks at
-        70–100 BPM read as double, and tracks near 180 as half. The rekordbox
-        analysis I compare against covers 70–180 BPM and stores faster tracks
-        at half tempo, so that end is partly a matter of convention.
+        The most revealing number is this one: if half or double counts as
+        right, Percival and Tzanetakis’s estimator is exact 97.7% of the time,
+        just ahead of crate-labels’ 97.5%. With the fitting step added, it finds
+        the pulse just as precisely; what it misses is the octave a DJ would
+        count. About half of crate-labels’ own remaining errors are octave
+        errors too, mostly at the extremes: tracks at 70–100 BPM read as double,
+        and tracks near 180 as half. The rekordbox analysis I compare against
+        covers 70–180 BPM and stores faster tracks at half tempo, so at that end
+        it’s partly a matter of convention.
       </p>
 
       <h2>Key: from pitch classes to Camelot</h2>
       <p>
-        A key is a home note, the tonic, plus a mode, major or minor, so there
-        are 24 keys. Many DJs use the Camelot wheel instead: 12 numbers
-        around a clock, each a fifth (seven semitones) up from the last, with
-        minor keys on an inner ring marked A and major keys on an outer ring
-        marked B. 8A is A minor and 8B is C major. One step around the wheel
-        (8A to 9A) is a fifth, and from the inner ring to the outer (8A to
-        8B) is the relative key, which uses the same notes; A minor to A
-        major is the parallel key, which shares the tonic. Keys next to each other on
-        the wheel usually mix well.
+        Key detection is a different beast. A key is a home note, the tonic,
+        plus a mode, major or minor, so there are 24 keys in all. Many DJs skip
+        the note names and use the Camelot wheel instead: 12 numbers around a
+        clock, each a fifth (seven semitones) up from the last, with minor keys
+        on an inner ring marked A and major keys on an outer ring marked B. 8A
+        is A minor, and 8B is C major. One step around the wheel (8A to 9A) is a
+        fifth, and a hop from the inner ring to the outer (8A to 8B) gets you
+        the relative key, which uses the same notes. A minor to A major, on the
+        other hand, is the parallel key, which shares the tonic. Keys next to
+        each other on the wheel usually mix well.
       </p>
       <p>
-        The classic approach starts with an experiment. Carol Krumhansl and
-        Edward Kessler (1982) played listeners something that establishes a
-        key, such as a chord or a chord cadence, followed by a single tone,
-        and asked them to rate from 1 to 7 how well the tone fit. Averaged
-        over listeners, the ratings give a profile: how strongly each of the
-        12 notes belongs to a major key, and to a minor one. To find a piece’s
-        key, the Krumhansl–Schmuckler algorithm (Krumhansl, 1990) adds up how
-        long each of the 12 pitch classes (C, C♯, D, and so on, in any
+        The classic approach starts with a psychology experiment. Carol
+        Krumhansl and Edward Kessler (1982) played listeners something that
+        establishes a key, such as a chord or a chord cadence, followed by a
+        single tone, and asked them to rate from 1 to 7 how well the tone fit.
+        Averaged over listeners, the ratings give a profile: how strongly each
+        of the 12 notes belongs to a major key, and to a minor one. To find a
+        piece’s key, the Krumhansl–Schmuckler algorithm (Krumhansl, 1990) adds
+        up how long each of the 12 pitch classes (C, C♯, D, and so on, in any
         octave) sounds in the piece, and correlates that with the profile
-        shifted to each of the 12 tonics. The best match wins. Temperley
-        (1999) later took the algorithm apart and proposed better profiles.
+        shifted to each of the 12 tonics. The best match wins. Temperley (1999)
+        later took the algorithm apart and proposed better profiles.
       </p>
       <p>
-        Those methods were designed for the notes in a score. Audio first has to
-        be turned into pitch classes, and crate-labels does that in the
-        manner of Emilia Gómez’s Harmonic Pitch Class Profile (2006). Each
-        step fixes a specific problem:
+        There’s a catch: those methods were designed for the notes in a score,
+        and audio doesn’t come with notes. It first has to be turned into pitch
+        classes, and crate-labels does that in the manner of Emilia Gómez’s
+        Harmonic Pitch Class Profile (2006). Every step along the way fixes a
+        specific problem:
       </p>
       <ul>
         <li>
-          <strong>A loud bass line.</strong> Each slice’s spectrum is partly
-          whitened, after Klapuri (2006): its loud regions are evened out, so
-          the bass doesn’t drown everything else.
+          <strong>A loud bass line.</strong> In dance music, the bass can easily
+          drown out everything else. So each slice’s spectrum is partly
+          whitened, after Klapuri (2006), which evens out its loud regions.
         </li>
         <li>
           <strong>A coarse frequency grid.</strong> A spectrum measures
-          frequency in steps of about 1.3 Hz, which near the bottom of the
-          range is about 40% of a semitone. So each peak is placed between
-          the steps by fitting a parabola through it, as in Smith and Serra’s
-          PARSHL (1987). A peak then counts for its own pitch class and, with
-          falling weight, for the lower notes it could be an overtone of.
+          frequency in steps of about 1.3 Hz, which near the bottom of the range
+          is about 40% of a semitone. That’s too coarse for the job, so each
+          peak is placed between the steps by fitting a parabola through it, as
+          in Smith and Serra’s PARSHL (1987). A peak then counts for its own
+          pitch class and, with falling weight, for the lower notes it could be
+          an overtone of.
         </li>
         <li>
           <strong>A record that isn’t at A = 440 Hz.</strong> Records aren’t
-          always tuned to standard pitch, and a pitch fader moves everything.
-          Each peak’s offset from the nearest semitone becomes an arrow on a
-          clock face, where a full turn is one semitone. Adding up the arrows
-          gives the tuning: the sum’s direction says how sharp or flat the
-          record is (Dressler and Streich, 2007), and its length says how much
-          the peaks agree. If it’s too short, the peaks share no tuning, which
-          usually means drums or noise, and the app reports no clear key. The
-          Rayleigh test from circular statistics (Mardia and Jupp, 2000)
-          decides what counts as too short.
+          always tuned to standard pitch, and a pitch fader moves everything
+          anyway. So each peak’s offset from the nearest semitone becomes an
+          arrow on a clock face, where a full turn is one semitone. Add up the
+          arrows: the sum’s direction says how sharp or flat the record is
+          (Dressler and Streich, 2007), and its length says how much the peaks
+          agree. If it’s too short, the peaks share no tuning, which usually
+          means drums or noise, and the app reports no clear key. The Rayleigh
+          test from circular statistics (Mardia and Jupp, 2000) decides what
+          counts as too short.
         </li>
         <li>
-          <strong>Twelve pitch classes.</strong> A cent is a hundredth of a
-          semitone. The peaks are tallied in 10-cent bins, then folded into
-          the 12 pitch classes around the measured tuning, with a smooth
-          window 4/3 of a semitone wide, as Gómez does.
+          <strong>Twelve pitch classes.</strong> Musicians measure small pitch
+          differences in cents, hundredths of a semitone. The peaks are tallied
+          in 10-cent bins, then folded into the 12 pitch classes around the
+          measured tuning, with a smooth window 4/3 of a semitone wide, as Gómez
+          does.
         </li>
       </ul>
       <p>
-        The 12 numbers are then scored against the 24 keys. Instead of
+        The resulting 12 numbers are then scored against the 24 keys. Instead of
         listeners’ ratings, crate-labels learns what each key looks like from
         GiantSteps-MTG Key, a set of key-annotated dance music excerpts from
         Beatport collected by Ángel Faraldo. A small logistic regression picks
-        the key. Like Krumhansl’s profiles, it learns one pattern for major
-        and one for minor and shifts each to all 12 tonics, so the whole
-        model is 26 numbers: a weight for each of the 12 pitch classes,
-        counted up from the tonic, plus a bias, for each mode. I call this the classical estimator. Its
-        hardest material is old-skool hardcore and jungle, with their pitched
-        samples and heavy breaks.
+        the key. Like Krumhansl’s profiles, it learns one pattern for major and
+        one for minor and shifts each to all 12 tonics, so the whole model is
+        just 26 numbers: a weight for each of the 12 pitch classes, counted up
+        from the tonic, plus a bias, for each mode. I call this the classical
+        estimator. Its nemesis is old-skool hardcore and jungle, with their
+        pitched samples and heavy breaks.
       </p>
       <figure className="project-figure">
         <div className="chart-frame">
@@ -591,104 +613,115 @@ export const story: Story = {
           </details>
         </div>
         <figcaption>
-          What a musical key looks like in numbers, shifted to C and scaled to add
-          up to 100%. Orange is how well listeners rated each tone in a key.
-          Blue is how much of each pitch class crate-labels hears in the dance
+          What a musical key looks like in numbers, shifted to C and scaled to
+          add up to 100%. Orange is how well listeners rated each tone in a key;
+          blue is how much of each pitch class crate-labels hears in the dance
           tracks of GiantSteps-MTG Key, averaged over the tracks. Major keys
           agree closely. In minor, dance music leans much less on the minor
           third (E♭) than the ratings do, and its flat seventh (B♭) clearly
-          outweighs the leading tone (B): the natural minor most dance music
-          uses.
+          outweighs the leading tone (B). That’s the natural minor most dance
+          music uses.
         </figcaption>
       </figure>
 
       <h2>The key network</h2>
       <p>
-        A neural network reads keys more accurately. The one crate-labels runs follows
-        Filip Korzeniowski and Gerhard Widmer’s “Genre-agnostic key
-        classification with convolutional neural networks” (2018). It treats
-        a spectrogram, at five slices a second, like a picture, and runs it
-        through layers of small pattern detectors, the way an image
-        classifier does. The last layer has 24 outputs, one per key, each
-        averaged over the whole track, and a softmax turns them into a
-        probability for each key.
+        The classical estimator does a decent job, but a neural network reads
+        keys more accurately. The one crate-labels runs follows Filip
+        Korzeniowski and Gerhard Widmer’s “Genre-agnostic key classification
+        with convolutional neural networks” (2018). It treats a spectrogram, at
+        five slices a second, like a picture, and runs it through layers of
+        small pattern detectors, the way an image classifier would. The last
+        layer has 24 outputs, one per key, each averaged over the whole track,
+        and a softmax turns them into a probability for each key.
       </p>
       <p>
-        I wrote the network, its training, and its export in plain Go from
-        the papers, without a machine-learning library. The browser runs the
-        same network in TypeScript, tests check that the two give the same
-        answers, and the weights are 337 KB. Shifting a track up a semitone
-        moves its key up one too, so training shifts each clip between 4
-        semitones down and 7 up and changes its key to match, which covers all
-        12 keys. The training data is GiantSteps-MTG Key’s 1,159 single-key
-        tracks, plus labeled minute-long windows from 3,617 songs of FMAK, a
-        key dataset built from the Free Music Archive by Stella Wong and
-        Gandalf Hernandez (2023). Half of the training clips are also put
-        through a simulated turntable or line-in: speed error, wow, flutter,
-        rumble filtering, noise, and crackle.
+        I wrote the network, its training, and its export in plain Go, straight
+        from the papers, without a machine-learning library. The browser runs
+        the same network in TypeScript, tests check that the two give the same
+        answers, and the weights take up 337 KB. One handy property: shifting a
+        track up a semitone moves its key up one too, so training shifts each
+        clip anywhere from 4 semitones down to 7 up and changes its key to
+        match, which covers all 12 keys. The training data is GiantSteps-MTG
+        Key’s 1,159 single-key tracks, plus labeled minute-long windows from
+        3,617 songs of FMAK, a key dataset built from the Free Music Archive by
+        Stella Wong and Gandalf Hernandez (2023). Since vinyl is what I mostly
+        feed it, half of the training clips are also put through a simulated
+        turntable or line-in: speed error, wow, flutter, rumble filtering,
+        noise, and crackle.
       </p>
       <p>
-        The classical estimator still runs alongside, for two jobs. First,
-        the network was trained on in-tune audio, so the app shifts the audio
-        by the tuning the classical estimator measured before the network
-        reads it. On audio 40 cents off, that raised exact answers in
-        cross-validation from 47–51% to 59–62%, measured on the first version
-        of the network. Second, the network never trained on audio without a
-        key, so the classical estimator’s tests, together with a confidence
-        floor on the network, decide when to say “no clear key.” If the
-        network’s weights can’t load, the classical estimator answers on its
-        own.
+        The classical estimator didn’t retire, though. It still runs alongside
+        the network, with two jobs. First, the network was trained on in-tune
+        audio, so the app shifts the audio by the tuning the classical estimator
+        measured before the network reads it. On audio 40 cents off, that raised
+        exact answers in cross-validation from 47–51% to 59–62%, measured on the
+        first version of the network. Second, the network never trained on audio
+        without a key, so the classical estimator’s tests, together with a
+        confidence floor on the network, decide when to say “no clear key.” And
+        if the network’s weights can’t load, the classical estimator answers on
+        its own.
       </p>
       <p>
-        The network was scored once on GiantSteps Key (Knees et al., 2015), a
-        different set from GiantSteps-MTG Key: 604 Beatport previews it never
-        trained on, though earlier versions were scored on it too. It scored
-        69.0% on exact keys. MIREX, the research community’s yearly
-        evaluation, gives full credit for the right key, half for a fifth
-        away, 0.3 for the relative key, and 0.2 for the parallel key; on that
-        weighted score the network scored 75.4. On the same set, Korzeniowski
-        and Widmer report 67.9% and 74.6 for their own network. When Knees
-        and colleagues published the set in 2015, they also tested DJ
-        software: Mixed In Key 7 scored 67.2% and 74.6, and rekordbox 71.9%
-        and 79.6. An earlier version of my classical estimator, on its own,
-        scored 57.9%. With only 604 tracks, the network’s true exact score
-        could plausibly be anywhere from roughly 65% to 73% (a 95% confidence
-        interval), so on exact keys it’s on par with all of these except the
-        classical estimator. On the weighted score, even the 2015 rekordbox
-        is clearly ahead.
+        For the final score, the network was tested once on GiantSteps Key
+        (Knees et al., 2015), a different set from GiantSteps-MTG Key: 604
+        Beatport previews it never trained on, though earlier versions were
+        scored on it too. It named 69.0% of the keys exactly. MIREX, the
+        research community’s yearly evaluation, also has a weighted score: full
+        credit for the right key, half for a fifth away, 0.3 for the relative
+        key, and 0.2 for the parallel key. On that, the network scored 75.4. On
+        the same set, Korzeniowski and Widmer report 67.9% and 74.6 for their
+        own network. When Knees and colleagues published the set in 2015, they
+        also tested DJ software: Mixed In Key 7 scored 67.2% and 74.6, and
+        rekordbox 71.9% and 79.6. An earlier version of my classical estimator,
+        on its own, scored 57.9%.
+      </p>
+      <p>
+        Before anyone gets too excited: with only 604 tracks, the network’s true
+        exact score could plausibly be anywhere from roughly 65% to 73% (a 95%
+        confidence interval). So on exact keys, it’s on par with all of these
+        except the classical estimator, and on the weighted score, even the 2015
+        rekordbox is clearly ahead.
       </p>
       <p>
         More than half of the mistakes land on closely related keys. With the
-        previous weights, the last ones measured this way, 7.6% of answers
-        were a fifth away and 7.0% the relative key, both neighbors on the
-        wheel, and 3.6% were the parallel key. So the app offers the fifths
-        and the relative key as one-click alternatives, and the parallel key
-        when the network rates it highly. The network’s weak spot is major
-        keys: in cross-validation on GiantSteps-MTG Key, which is two-thirds
-        minor, it gets 45.1% of major keys right against 78.6% of minor ones.
+        previous weights, the last ones measured this way, 7.6% of answers were
+        a fifth away and 7.0% the relative key, both neighbors on the wheel, and
+        3.6% were the parallel key. So the app offers the fifths and the
+        relative key as one-click alternatives, and the parallel key when the
+        network rates it highly. The network’s weak spot is major keys: in
+        cross-validation on GiantSteps-MTG Key, which is two-thirds minor, it
+        gets 45.1% of major keys right, against 78.6% of minor ones.
       </p>
       <p>
-        Two ideas didn’t make it: self-supervised pre-training on unlabeled
-        audio from my library, after STONE (Kong et al., 2024), and
-        distilling two networks into one. Neither beat the current network
-        by enough to be worth it.
+        Two ideas didn’t make the cut: self-supervised pre-training on unlabeled
+        audio from my library, after STONE (Kong et al., 2024), and distilling
+        two networks into one. Neither beat the current network by enough to be
+        worth the trouble.
       </p>
 
       <h2>Listening live</h2>
       <p>
-        Listen reads a record while it plays, through a microphone or a
-        line-in. The first tempo reading comes after 8 seconds, then a new one
-        every 2 seconds from the last 30 seconds of audio, while the key
-        builds up over the whole listen. If the audio has a gap, from a pause,
-        a dropout, or the browser falling behind, the tempo reading starts
-        over.
+        Listen reads a record while it plays, through a microphone or a line-in.
+        The first tempo reading comes after 8 seconds, then a new one every 2
+        seconds from the last 30 seconds of audio, while the key builds up over
+        the whole listen. If the audio has a gap, from a pause, a dropout, or
+        the browser falling behind, the tempo reading starts over.
+      </p>
+      <p>
+        I tried smarter ways of combining the readings: a filter that tracks the
+        tempo over time, a running tally that slowly forgets, a window that
+        grows, and holding the reading through breakdowns. None beat reading
+        each window on its own by more than a percentage point. When a reading
+        is wrong, it’s usually wrong at a consistent octave rather than
+        flickering, so there wasn’t much for a smarter rule to fix.
       </p>
 
       <h2>Reading list</h2>
       <p>
-        The papers crate-labels builds on, grouped by the part they play. I
-        wrote crate-labels’ own estimators from the papers rather than taking
-        code from the libraries that come with them.
+        Here are the papers crate-labels builds on, grouped by the part they
+        play. I wrote crate-labels’ own estimators from the papers rather than
+        borrowing code from the libraries that come with them.
       </p>
       <h3>Tempo, in the estimator</h3>
       <ul className="refs">
@@ -921,8 +954,9 @@ export const story: Story = {
         </li>
       </ul>
       <p>
-        The code is private for now, so there’s no public repository to
-        link.
+        PS. The code is private for now, so there’s no public repository to
+        link. And if you’ve made it all the way down here, you now know more
+        about octave errors than most people would ever want to.
       </p>
     </>
   ),
