@@ -1,6 +1,6 @@
 import { About } from "@/content/about";
 import { projectPages } from "@/content/projects";
-import { site } from "@/content/site";
+import { languageText, site } from "@/content/site";
 import { work, WorkIntro } from "@/content/work";
 import { toMarkdown } from "../markdown";
 
@@ -11,7 +11,7 @@ export function GET() {
   const projectSections = projectPages.map((project) => {
     const facts = [
       `Page: ${site.url}${project.path}`,
-      `${project.category} · ${project.language} · started ${project.year}`,
+      `${project.category} · ${languageText(project)} · started ${project.year}`,
       project.url ? `Website: ${project.url}` : "",
       project.docs ? `Docs: ${project.docs}` : "",
       project.repo ? `Source: ${project.repo}` : "",

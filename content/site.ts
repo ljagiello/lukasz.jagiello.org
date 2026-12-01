@@ -24,7 +24,8 @@ export type Project = {
   // Shown in the card's corner, e.g. "Hardware".
   category: string;
   description: string;
-  language: string;
+  // The main language, or several, the largest first.
+  language: string | readonly string[];
   year: string;
   // The project's own website, if it has one.
   url?: string;
@@ -170,6 +171,19 @@ export const projects: Project[] = [
     slug: "icefinder",
   },
   {
+    name: "crate-labels",
+    category: "Music",
+    description:
+      "Prints DJ labels for vinyl records. It looks a record up on Discogs and adds each track’s tempo and key, calculated in the browser from audio you play or load from a file. Labels print on Bluetooth label printers or through the print dialog.",
+    // A web app in TypeScript; the label engine, the tempo estimator and the
+    // key network's training are Go, and the engine runs as WebAssembly.
+    language: ["TypeScript", "Go"],
+    year: "2026",
+    url: "https://crate.jagiello.dev/",
+    // Private repo, so no `repo`: the page has no source link.
+    slug: "crate-labels",
+  },
+  {
     name: "gopower-z",
     category: "Hardware",
     description:
@@ -255,3 +269,10 @@ export const projects: Project[] = [
 ];
 
 export const activeLinks = links.filter((link) => link.href !== "");
+
+// A project's languages as a list, and as text: "TypeScript and Go".
+export const languages = (project: Project): string[] =>
+  typeof project.language === "string" ? [project.language] : [...project.language];
+
+const and = new Intl.ListFormat("en-US", { type: "conjunction" });
+export const languageText = (project: Project) => and.format(languages(project));

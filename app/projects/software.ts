@@ -1,5 +1,5 @@
 import { projectPath } from "@/content/projects";
-import { type Project, site } from "@/content/site";
+import { languages, type Project, site } from "@/content/site";
 
 // Structured data for a public side project, credited to him. The home page
 // and the project's own page carry the same node under the same @id, so
@@ -17,7 +17,7 @@ export function softwareSourceCode(project: Project) {
       description: project.description,
       codeRepository: project.repo,
       url: project.url ?? page ?? project.repo,
-      programmingLanguage: project.language,
+      programmingLanguage: languages(project).length === 1 ? languages(project)[0] : languages(project),
       author: { "@id": `${site.url}/#person` },
     },
   ];

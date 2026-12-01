@@ -1,6 +1,6 @@
 import { About } from "@/content/about";
 import { projectPath } from "@/content/projects";
-import { activeLinks, projects, site } from "@/content/site";
+import { activeLinks, languageText, projects, site } from "@/content/site";
 import { work, WorkIntro } from "@/content/work";
 import { toMarkdown } from "../markdown";
 
@@ -19,7 +19,7 @@ export function GET() {
     ]
       .filter(Boolean)
       .join(" ");
-    return `- ${name}: ${project.description} (${project.language}, ${project.year})${extra ? ` ${extra}` : ""}`;
+    return `- ${name}: ${project.description} (${languageText(project)}, ${project.year})${extra ? ` ${extra}` : ""}`;
   });
 
   const linkedIn = activeLinks.find((link) => link.icon === "linkedin");

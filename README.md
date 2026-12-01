@@ -13,7 +13,8 @@ Personal page. Next.js (App Router), hosted on Vercel, DNS in Route53.
 - `content/projects/<slug>.tsx`: the write-up on `/projects/<slug>`. The
   `slug` on a card in `site.ts` turns the page on; list the file in
   [`content/projects/index.ts`](content/projects/index.ts). A picture goes in
-  `public/img/<slug>.<ext>`; strip a photo's metadata first
+  `public/img/<slug>.<ext>`, and any others the write-up shows in
+  `public/img/<slug>-<what>.<ext>`; strip a photo's metadata first
   (`magick in.jpg -strip -resize 1600x1600 -quality 82 out.webp`).
 
 Don't edit `content/updated.ts`: the content-date workflow writes each page's
