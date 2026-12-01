@@ -179,6 +179,74 @@ function TempoViews() {
   );
 }
 
+// The Camelot wheel, named the way crate-labels names keys
+// (web/src/key/keys.ts, camelot): C major is 8B, each step clockwise adds a
+// fifth, and each minor key (A) sits inside its relative major (B), three
+// semitones down. 12 is at the top. The text's example, 8A, is marked, with
+// the three keys next to it on the wheel.
+const tonicNames = ["C", "D♭", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+const camelotKeys = Array.from({ length: 12 }, (_, i) => {
+  const number = i + 1;
+  const major = (((7 * (number - 8)) % 12) + 12) % 12;
+  return { number, major: tonicNames[major], minor: tonicNames[(major + 9) % 12] };
+});
+const wheelHome = "8A";
+const wheelNear = ["7A", "9A", "8B"];
+const wheelLabel = `The Camelot wheel. ${camelotKeys
+  .map((k) => `${k.number}B is ${k.major} major and ${k.number}A ${k.minor} minor.`)
+  .join(" ")} Marked: ${wheelHome}, A minor, and the keys next to it, ${list.format(wheelNear)}.`;
+
+function CamelotWheel() {
+  const size = 320;
+  const c = size / 2;
+  const point = (r: number, deg: number) => {
+    const a = (deg * Math.PI) / 180;
+    return `${(c + r * Math.sin(a)).toFixed(2)},${(c - r * Math.cos(a)).toFixed(2)}`;
+  };
+  // An annular sector 30° wide, centered on `mid` degrees clockwise from the top.
+  const sector = (r0: number, r1: number, mid: number) =>
+    `M${point(r1, mid - 15)}A${r1},${r1} 0 0 1 ${point(r1, mid + 15)}` +
+    `L${point(r0, mid + 15)}A${r0},${r0} 0 0 0 ${point(r0, mid - 15)}Z`;
+  const rings = [
+    { letter: "B", mode: "major", r0: 106, r1: 152, name: (k: (typeof camelotKeys)[number]) => k.major },
+    { letter: "A", mode: "minor", r0: 60, r1: 104, name: (k: (typeof camelotKeys)[number]) => `${k.minor}m` },
+  ];
+  return (
+    <svg className="chart chart-wheel" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={wheelLabel}>
+      <g aria-hidden="true">
+        {rings.map((ring) =>
+          camelotKeys.map((k) => {
+            const code = `${k.number}${ring.letter}`;
+            const mid = (k.number % 12) * 30;
+            const [x, y] = point((ring.r0 + ring.r1) / 2, mid).split(",").map(Number);
+            const state = code === wheelHome ? " wheel-home" : wheelNear.includes(code) ? " wheel-near" : "";
+            const text = code === wheelHome ? " wheel-on-acc" : "";
+            return (
+              <g key={code}>
+                <path className={`wheel-key${state}`} d={sector(ring.r0, ring.r1, mid)}>
+                  <title>{`${code}: ${ring.letter === "B" ? k.major : k.minor} ${ring.mode}`}</title>
+                </path>
+                <text className={`wheel-code${text}`} x={x} y={y - 3} textAnchor="middle">
+                  {code}
+                </text>
+                <text className={`wheel-name${text}`} x={x} y={y + 11} textAnchor="middle">
+                  {ring.name(k)}
+                </text>
+              </g>
+            );
+          }),
+        )}
+        <text className="chart-label" x={c} y={c - 4} textAnchor="middle">
+          A: minor
+        </text>
+        <text className="chart-label" x={c} y={c + 12} textAnchor="middle">
+          B: major
+        </text>
+      </g>
+    </svg>
+  );
+}
+
 // The write-up on /projects/crate-labels. See index.ts for the fields.
 export const story: Story = {
   tagline: "Vinyl DJ labels with BPM and key from audio",
@@ -490,6 +558,17 @@ export const story: Story = {
         other hand, is the parallel key, which shares the tonic. Keys next to
         each other on the wheel usually mix well.
       </p>
+      <figure className="project-figure">
+        <div className="chart-frame">
+          <CamelotWheel />
+        </div>
+        <figcaption>
+          The Camelot wheel: minor keys (A) on the inside, major keys (B) on the
+          outside, and a fifth between each number and the next. Am is A minor,
+          D♭ is D-flat major, and so on. Marked: 8A, A minor, and the three keys
+          next to it, the ones that usually mix well with it.
+        </figcaption>
+      </figure>
       <p>
         The classic approach starts with a psychology experiment. Carol
         Krumhansl and Edward Kessler (1982) played listeners something that

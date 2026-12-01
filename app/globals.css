@@ -906,6 +906,36 @@ a:hover {
   fill: var(--acc);
 }
 
+/* The Camelot wheel: a 2px gap of the frame's color between the keys, the
+   example key in the accent, and its neighbors in a tint of it. */
+.chart-wheel {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.wheel-key {
+  fill: var(--rule);
+  stroke: var(--soft);
+  stroke-width: 2;
+}
+
+.wheel-key.wheel-near {
+  fill: color-mix(in oklch, var(--acc) 28%, var(--soft));
+}
+
+.wheel-key.wheel-home {
+  fill: var(--acc);
+}
+
+.chart .wheel-code {
+  fill: var(--ink);
+  font-size: 13px;
+}
+
+.chart .wheel-on-acc {
+  fill: var(--bg);
+}
+
 path.chart-listeners {
   fill: var(--series-listeners);
 }
