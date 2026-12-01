@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { type ProjectPage, projectPages } from "@/content/projects";
-import { site } from "@/content/site";
+import { languages, languageText, site } from "@/content/site";
 import { home, personRef, siteNodes, websiteRef } from "../../schema";
 import { softwareSourceCode } from "../software";
 
@@ -184,8 +184,8 @@ export default async function Project({ params }: PageProps<"/projects/[slug]">)
                   <dd>{project.category}</dd>
                 </div>
                 <div>
-                  <dt>Language</dt>
-                  <dd>{project.language}</dd>
+                  <dt>{languages(project).length === 1 ? "Language" : "Languages"}</dt>
+                  <dd>{languageText(project)}</dd>
                 </div>
                 <div>
                   <dt>Started</dt>

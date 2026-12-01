@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { About } from "@/content/about";
 import { projectPath } from "@/content/projects";
-import { activeLinks, projects, site } from "@/content/site";
+import { activeLinks, languageText, projects, site } from "@/content/site";
 import photo from "@/public/photo.jpg";
 import { ProfileIcon } from "./profile-icon";
 import { softwareSourceCode } from "./projects/software";
@@ -143,7 +143,7 @@ export default function Home() {
                   <p className="card-meta mono">
                     <span>{project.category}</span>
                     <span>
-                      {project.language} · {project.year}
+                      {languageText(project)} · {project.year}
                     </span>
                   </p>
                   <h3>

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { projectPages } from "@/content/projects";
-import { site } from "@/content/site";
+import { languageText, site } from "@/content/site";
 import { ogSize, PageCard } from "../../og-card";
 
 // The project's own link preview, instead of none: the page's metadata sets
@@ -33,7 +33,7 @@ export default async function ProjectImage({
         eyebrow={`${site.name} · Side project`}
         title={project.name}
         subtitle={project.tagline}
-        footer={`${project.category} · ${project.language} · ${project.year}`}
+        footer={`${project.category} · ${languageText(project)} · ${project.year}`}
       />
     ),
     ogSize,
