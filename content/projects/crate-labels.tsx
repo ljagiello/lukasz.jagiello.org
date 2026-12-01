@@ -249,12 +249,15 @@ function CamelotWheel() {
 
 // Key scores on GiantSteps Key (604 Beatport previews), best weighted score
 // first. rekordbox v3.2.2 and Mixed-In-Key 7: Knees et al.'s 2015 paper,
-// Table 5. Mixed In Key 8.3 and rekordbox: the MusicalKeyCNN README, whose
+// Table 5. Mixed In Key 8.3 and rekordbox 7.1.2: the MusicalKeyCNN README, whose
 // scores were added on 2025-06-18 and list that rekordbox as "7.12": 7.1.2,
 // since it predates 7.1.4 (2025-07-24), whose release notes say key analysis
 // was improved. Korzeniowski and Widmer: their paper. Mixed In Key 12:
-// the owner's own run. crate-labels: the single pre-registered runs in the
-// app's key notes (web/src/key/cnn/INTEGRATION.md). "Unrelated" is the share of
+// the owner's own run. rekordbox 7.2.20: the owner's own run (2026-12-01)
+// with Cloud Analysis on; rekordbox's analysis log marks 289 of the 604 as
+// analyzed on his Mac and 315 as fetched from its cloud. crate-labels: the
+// single pre-registered runs in the app's key notes
+// (web/src/key/cnn/INTEGRATION.md). "Unrelated" is the share of
 // answers that are not the key, a fifth, the relative or the parallel.
 const keyScores = [
   { name: "rekordbox 3.2.2 (2015)", exact: "71.9%", weighted: "79.6", unrelated: "6.8%" },
@@ -264,6 +267,7 @@ const keyScores = [
   { name: "Korzeniowski and Widmer’s network", exact: "67.9%", weighted: "74.6", unrelated: "–" },
   { name: "Mixed In Key 7 (2015)", exact: "67.2%", weighted: "74.6", unrelated: "12.6%" },
   { name: "crate-labels classical estimator (earlier version)", exact: "57.9%", weighted: "66.9", unrelated: "–" },
+  { name: "rekordbox 7.2.20 with Cloud Analysis (my own run)", exact: "58.9%", weighted: "66.4", unrelated: "20.7%" },
   { name: "rekordbox 7.1.2 (June 2025)", exact: "56.8%", weighted: "65.5", unrelated: "20.4%" },
 ];
 
@@ -851,24 +855,33 @@ export const story: Story = {
       </div>
       <p>
         Knees and colleagues tested rekordbox 3.2.2 and Mixed In Key 7 when
-        they published the set in 2015. Mixed In Key 8.3 and rekordbox come from
-        the table in the{" "}
+        they published the set in 2015. Mixed In Key 8.3 and rekordbox 7.1.2
+        come from the table in the{" "}
         <a href="https://github.com/a1ex90/MusicalKeyCNN">MusicalKeyCNN</a>{" "}
         project, added in June 2025, which lists that rekordbox as “7.12”: 7.1.2,
         since rekordbox 7.1.4, whose release notes say its key analysis got more
-        accurate, came out the month after. I haven’t measured rekordbox 7.2.20,
-        the version I use, on this set, so that row says nothing about today’s
-        rekordbox. Korzeniowski and Widmer report their own network, and I ran
-        Mixed In Key 12 myself. The last column is the share of answers that
-        aren’t the key, a fifth, the relative, or the parallel; a dash means
-        nobody published it.
+        accurate, came out the month after. Korzeniowski and Widmer report their
+        own network, and I ran Mixed In Key 12 myself. The last column is the
+        share of answers that aren’t the key, a fifth, the relative, or the
+        parallel; a dash means nobody published it.
+      </p>
+      <p>
+        I wanted today’s rekordbox in there too, so I imported the 604 previews
+        into rekordbox 7.2.20, the version I use, and let it analyze them. One
+        catch: I had Cloud Analysis switched on, and rekordbox’s own log says it
+        analyzed only 289 of the previews on my Mac. For the other 315, it
+        fetched results from its cloud. So that row is what rekordbox 7.2.20
+        showed me, not purely its own work. On the 289 it did analyze itself, it
+        gets 55.7% of keys right, against 66.8% for the network on the same
+        tracks. Across all 604, the network gets 91 keys right that rekordbox
+        misses, and rekordbox gets 30 that the network misses.
       </p>
       <p>
         Before anyone gets too excited: with only 604 tracks, the network’s true
         exact score could plausibly be anywhere from roughly 65% to 73% (a 95%
         confidence interval). So on exact keys, it’s on par with Korzeniowski
         and Widmer’s network and every version of Mixed In Key, and clearly
-        ahead of rekordbox 7.1.2 and my classical estimator.
+        ahead of both recent rekordbox versions and my classical estimator.
       </p>
       <p>
         The odd one out is rekordbox 3.2.2, from 2015. On exact keys it’s within reach,
@@ -881,9 +894,9 @@ export const story: Story = {
         <a href="https://doi.org/10.5281/zenodo.4153506">GiantSteps+</a>, and
         for 30 of the network’s 83 unrelated answers, the new label is exactly
         the key the network gave. On the 450 tracks GiantSteps+ gives one clear
-        key, the network scores 86.2%. Nobody has scored rekordbox 3.2.2
-        against GiantSteps+, though, so I can’t tell how much of its lead is in
-        the labels.
+        key, the network scores 86.2%, and my rekordbox 7.2.20 run 72.9%. Nobody
+        has scored rekordbox 3.2.2 against GiantSteps+, though, so I can’t tell
+        how much of its lead is in the labels.
       </p>
       <p>
         More than half of the network’s mistakes land on closely related keys:
@@ -894,8 +907,8 @@ export const story: Story = {
         major keys. In cross-validation on GiantSteps-MTG Key, which is
         two-thirds minor, the network gets 45.1% of major keys right, against
         78.6% of minor ones. On GiantSteps Key it’s 39 of the 93 major keys,
-        against 378 of the 511 minor ones, and Mixed In Key 12 does no better,
-        with 35 of the 93.
+        against 378 of the 511 minor ones, and neither Mixed In Key 12 nor
+        rekordbox 7.2.20 does better, with 35 of the 93 each.
       </p>
       <p>
         Two ideas didn’t make the cut: self-supervised pre-training on unlabeled
