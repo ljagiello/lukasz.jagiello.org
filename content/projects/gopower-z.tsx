@@ -18,22 +18,23 @@ export const story: Story = {
   body: () => (
     <>
       <p>
-        The POWER-Z KM003C from ChargerLAB is a small USB-C power meter. It
-        sits between a charger and the device being charged, displays
-        voltage, current, and power on its screen, and captures the USB Power
-        Delivery messages exchanged between the two devices to negotiate a
-        voltage. gopower-z is a Go library and command-line tool,{" "}
-        <code>powerz</code>, that lets you read data from the meter on macOS
-        or Linux.
+        A USB-C charger and the device it’s charging don’t just connect; they
+        negotiate. They exchange USB Power Delivery messages to agree on a
+        voltage, and you never see any of it. The POWER-Z KM003C from
+        ChargerLAB is a small power meter that sits between the two and listens
+        in. It shows voltage, current, and power on its screen, and it captures
+        the messages themselves.
       </p>
       <p>
-        I designed it for AI agents as much as for people. When run in a
-        terminal, it opens a live dashboard. When its output is piped to
-        another program, it produces JSON with units included in the field
-        names. Errors come with stable exit codes and hints about what to try
-        next. And <code>powerz schema</code> describes every command, flag,
-        and field, allowing an agent to discover how to use the tool without
-        having to read the documentation.
+        gopower-z is a Go library and a command-line tool,{" "}
+        <code>powerz</code>, that reads all of that from the meter on macOS or
+        Linux. I designed it for AI agents as much as for people. In a
+        terminal, it opens a live dashboard. Piped into another program, it
+        prints JSON, with the units in the field names. Errors come with stable
+        exit codes and hints about what to try next. And{" "}
+        <code>powerz schema</code> describes every command, flag, and field, so
+        an agent can work out how to use the tool without reading the
+        documentation.
       </p>
       <figure className="project-figure">
         {/* Plays only when motion is allowed: with reduced motion no source
@@ -66,29 +67,29 @@ export const story: Story = {
         </figcaption>
       </figure>
       <p>
-        The main command for agents is <code>powerz measure</code>. It
-        samples for a specified duration and reports the minimum, average,
-        and maximum voltage, current, and power, along with the energy
-        consumed and the power contract negotiated between the charger and
-        the device.
+        The main command for agents is <code>powerz measure</code>. It samples
+        for as long as you ask and reports the minimum, average, and maximum
+        voltage, current, and power, along with the energy used and the power
+        contract the charger and the device agreed on.
       </p>
       <p>
-        An average can hide what the current actually did, so{" "}
-        <code>measure</code> also splits the window into short time slices
-        and points out where the typical current changed and stayed changed,
-        such as when a charger switches on partway through. On my meter, the
-        slices caught the test board’s four-second bursts, which the average
-        had smoothed over.
+        But an average can hide what the current actually did. So{" "}
+        <code>measure</code> also cuts the window into short time slices and
+        points out where the typical current changed and stayed changed, such
+        as when a charger switches on partway through. On my meter, the slices
+        caught the test board’s four-second bursts, which the average had
+        smoothed over.
       </p>
+
+      <h2>Read-only on purpose</h2>
       <p>
-        The meter can do more than just measure, and some of its capabilities
-        aren’t things you’d want a script to trigger accidentally. Its
-        commands include writing settings, performing a factory reset,
-        updating firmware, and activating a mode that makes the attached
-        charger raise the voltage on the cable. powerz sends only a short
-        whitelist of read-only requests. Every message is checked against
-        that list immediately before being sent to the meter, and a fuzz test
-        verifies that nothing else can get through.
+        The meter can do more than measure, and some of it isn’t something
+        you’d want a script to trigger by accident. Its commands include
+        writing settings, a factory reset, a firmware update, and a mode that
+        makes the attached charger raise the voltage on the cable. So powerz
+        sends only a short whitelist of read-only requests. Every message is
+        checked against that list right before it goes to the meter, and a
+        fuzz test makes sure nothing else can get through.
       </p>
       <figure className="project-figure">
         <Image
@@ -101,45 +102,47 @@ export const story: Story = {
           the side marked HID.
         </figcaption>
       </figure>
+
+      <h2>Learning the protocol</h2>
       <p>
-        The protocol research builds on what others have already published:
-        ChargerLAB’s own documentation and sample code, the Linux kernel
-        driver for the meter, and several open-source clients and research
-        notes. I cross-checked these sources and filled in the gaps myself.
+        I didn’t start from zero. ChargerLAB publishes its own documentation
+        and sample code, the Linux kernel has a driver for the meter, and
+        several open-source clients and research notes cover parts of the
+        protocol. I cross-checked these sources against each other and filled
+        in the gaps myself.
       </p>
       <p>
-        I also decompiled two versions of the official Windows application to
-        see exactly what they send to the meter. I verified a previously
-        published method for decrypting the meter’s firmware, then decrypted
-        all 21 releases available on ChargerLAB’s Google Drive and analyzed
-        them to better understand how the meter responds. This analysis
-        revealed, for example, that the meaning of the last few bytes in each
-        reading changed with firmware version 2.0.1.
+        To see exactly what the official software sends to the meter, I
+        decompiled two versions of the Windows application. I also verified a
+        previously published method for decrypting the meter’s firmware, then
+        decrypted all 21 releases on ChargerLAB’s Google Drive and analyzed
+        them to see how the meter responds. That’s how I found out, for
+        example, that the last few bytes of each reading mean something
+        different from firmware version 2.0.1 on.
       </p>
       <p>
-        Testing on my own meter uncovered a tricky issue: if the computer
-        sends a new request while the meter still has a reply waiting, the
-        meter stops responding and its watchdog eventually reboots it. powerz
-        now reads every reply to completion, including the empty packet that
-        terminates some responses, before sending another request.
+        Then my own meter had a surprise in store. If the computer sends a new
+        request while the meter still has a reply waiting, the meter stops
+        responding, and its watchdog eventually reboots it. So powerz now
+        reads every reply to the end, including the empty packet that
+        terminates some responses, before it sends another request.
       </p>
       <p>
         The test suite replays messages captured from my meter, and I’ve run
-        every command against the actual hardware. The Linux builds pass CI,
-        but I haven’t had a chance to test them with a meter yet.
+        every command against the real hardware. The Linux builds pass CI, but
+        I haven’t had a chance to try them with a meter yet.
       </p>
       <p>
-        I’ve documented the details at{" "}
-        <a href="https://powerz.jagiello.dev/">powerz.jagiello.dev</a>,
-        including the CLI reference, a byte-by-byte breakdown of the USB
-        protocol, hardware notes, and analyses of the official software and
-        firmware. Every claim is labeled with its source, so you can
-        distinguish what I’ve verified on the actual hardware from what I’ve
-        learned from source code and documentation.
+        The details are at{" "}
+        <a href="https://powerz.jagiello.dev/">powerz.jagiello.dev</a>: the
+        CLI reference, a byte-by-byte breakdown of the USB protocol, hardware
+        notes, and the analyses of the official software and firmware. Every
+        claim is labeled with its source, so you can tell what I’ve verified on
+        the hardware from what I’ve learned from source code and documentation.
       </p>
       <p>
-        The firmware and software analysis was performed statically, and
-        powerz has only been tested against my own meter.
+        The firmware and software analysis was all static, and powerz has only
+        been tested against my own meter.
       </p>
     </>
   ),

@@ -11,44 +11,44 @@ export const story: Story = {
     <>
       <p>
         Last War is a mobile strategy game, and this project started with a
-        simple question: how does the app actually communicate with its
-        servers? I reverse-engineered the Android app to find out, then used
-        what I learned to build a new client in Go from scratch. It shares no
-        code with the original game, yet it can log in and maintain a real
-        session with the live servers.
+        simple question: what does the app actually say to its servers? To find
+        out, I reverse-engineered the Android app, then used what I learned to
+        build a new client in Go from scratch. It shares no code with the
+        original game, yet it can log in and maintain a real session with the
+        live servers.
       </p>
       <p>
-        That required more digging than you might expect. Almost none of the
-        game’s logic is compiled into the app itself. The gameplay and nearly
-        all network commands are implemented in Lua scripts, which the game
-        downloads and updates over the air. The scripts are hidden behind
-        three custom file formats. One of them uses a deliberately modified
-        bytecode header, altered just enough to prevent standard decompilers
-        from opening it. After reverse-engineering all three formats, I was
-        able to recover readable source code for every command the game can
-        send.
+        That took more digging than you might expect, because almost none of
+        the game’s logic is compiled into the app itself. The gameplay and
+        nearly all network commands live in Lua scripts, which the game
+        downloads and updates over the air. The scripts hide behind three
+        custom file formats, and one of them uses a deliberately modified
+        bytecode header, changed just enough that standard decompilers can’t
+        open it. Once I’d worked out all three formats, I could recover
+        readable source code for every command the game can send.
       </p>
       <p>
-        I then put a team of AI agents to work analyzing the entire app, with
-        an automated script verifying that every file had been accounted for.
+        That still left the rest of the app. I put a team of AI agents to work
+        analyzing all of it, with an automated script checking that every file
+        had been accounted for.
       </p>
       <p>
-        I’ve documented the findings at{" "}
-        <a href="https://lastwar.tech">lastwar.tech</a>, including the
-        encryption, wire format, complete command catalog, and an ongoing
-        research log that distinguishes between behavior confirmed against
-        live servers and findings based solely on static analysis.
+        The findings are written up at{" "}
+        <a href="https://lastwar.tech">lastwar.tech</a>: the encryption, the
+        wire format, the complete command catalog, and an ongoing research log
+        that keeps what’s been confirmed against the live servers apart from
+        what’s based only on static analysis.
       </p>
       <p>
-        The client has also evolved beyond reverse engineering. It can now
+        Along the way, the client grew beyond reverse engineering. It can now
         handle routine in-game tasks, such as collecting resources from
-        buildings, and can run unattended on a schedule.
+        buildings, and run unattended on a schedule.
       </p>
       <p>
-        To be clear about what this is: interoperability research, not a
-        cheat tool. Using a third-party client is likely to violate the game’s
-        terms of service and could get your account banned. Don’t use it with
-        an account you can’t afford to lose.
+        To be clear about what this is: interoperability research, not a cheat
+        tool. Using a third-party client is likely to violate the game’s terms
+        of service and could get your account banned. Don’t use it with an
+        account you can’t afford to lose.
       </p>
     </>
   ),

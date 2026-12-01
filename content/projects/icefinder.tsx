@@ -22,25 +22,25 @@ export const story: Story = {
     <>
       <p>
         IceFinder is a wearable LED pendant I’m building for Burning Man
-        2027. Its ring of lights points toward your friends, helping you find
+        2027. Its ring of lights points toward your friends, so you can find
         each other anywhere on the playa.
       </p>
       <p>
-        Each pendant knows its own position and orientation using an onboard
-        GPS receiver, compass, and motion sensor. Friends’ pendants share
-        their positions directly over a radio mesh, without relying on phones,
-        cellular coverage, or the internet. Your pendant calculates the
-        direction of each friend relative to your own position and
-        illuminates the corresponding part of the ring. The top of the ring
-        represents straight ahead.
+        So how does a pendant know where your friends are? Each one works out
+        its own position and which way it’s facing, using an onboard GPS
+        receiver, compass, and motion sensor. Friends’ pendants share their
+        positions directly over a radio mesh, without relying on phones,
+        cellular coverage, or the internet. Your pendant then works out the
+        direction to each friend and lights the matching part of the ring. The
+        top of the ring means straight ahead.
       </p>
       <p>
-        Since the pendant shares your location, security is just as important
-        as the lights themselves. Friends establish trust by exchanging keys
-        through their phones, and every location update is encrypted so that
-        only its intended recipients can read it. Only the owner can change a
-        pendant’s settings, and firmware updates are accepted only when
-        signed.
+        Of course, a pendant that shares where you are has to be secure, and
+        that matters just as much as the lights. Friends establish trust by
+        exchanging keys through their phones, and every location update is
+        encrypted so that only the friends it’s meant for can read it. Only the
+        owner can change a pendant’s settings, and it accepts firmware updates
+        only when they’re signed.
       </p>
 
       <h2>The hardware</h2>
@@ -97,13 +97,14 @@ export const story: Story = {
         parts), whatever the pattern or the firmware does. Three large
         capacitors supply the short, bright pulses. The goals are to run for
         a whole night on one charge and fully recharge in three hours or
-        less. Both remain goals until measured on the real hardware.
+        less, and until I’ve measured them on the real hardware, that’s all
+        they are: goals.
       </p>
       <p>
-        Revision B of both boards has been placed and routed, passes KiCad’s
-        electrical and design rule checks, and has a datasheet for every part
-        in the project. Neither board has been fabricated yet, and the
-        enclosure is still a CAD model.
+        So where does it stand? Revision B of both boards has been placed and
+        routed, passes KiCad’s electrical and design rule checks, and has a
+        datasheet for every part in the project. Neither board has been
+        fabricated yet, and the enclosure is still a CAD model.
       </p>
 
       <h2>The light</h2>
@@ -131,10 +132,10 @@ export const story: Story = {
 
       <h2>Firmware before the boards</h2>
       <p>
-        I’m currently rewriting the firmware in C using ESP-IDF, ahead of
-        finalizing the PCB design. Development is happening on a board
-        equipped with the same GPS receiver as the planned hardware. The
-        firmware already supports owner pairing, encrypted Bluetooth
+        The boards aren’t made yet, but the firmware doesn’t have to wait. I’m
+        rewriting it in C with ESP-IDF ahead of finalizing the PCB design, on
+        a development board with the same GPS receiver as the planned
+        hardware. It already supports owner pairing, encrypted Bluetooth
         sessions, persistent settings, LED control, and signed firmware
         updates over Bluetooth and Wi-Fi. The mesh radio and directional
         display are next.
@@ -161,7 +162,7 @@ export const story: Story = {
         </figcaption>
       </figure>
       <p>
-        Bringing up the drivers on the actual chips paid off quickly. The
+        Running the drivers on the real chips paid off right away. The
         compass’s first reading after waking from sleep came back at nearly
         twice the actual magnetic field strength: about 102 µT instead of a
         steady 54 µT. This happened once after every wake. Fed into the
@@ -204,13 +205,12 @@ export const story: Story = {
 
       <h2>Testing</h2>
       <p>
-        A device people wear for a week in the desert needs to be
-        exceptionally reliable. That’s why I’m putting considerable effort
-        into testing the firmware. Every parser that handles external input
-        has a dedicated fuzzing target. Mutation testing checks whether the
-        test suite actually catches bugs, while independent QA agents derive
-        their own tests from the design documents rather than the
-        implementation.
+        A device people wear for a week in the desert had better not fail, so
+        I’m putting a lot of effort into testing the firmware. Every parser that
+        handles external input has a dedicated fuzzing target. Mutation testing
+        checks whether the test suite actually catches bugs, while independent
+        QA agents derive their own tests from the design documents rather than
+        the implementation.
       </p>
       <p>
         The bench kit introduced a new rule: a driver is accepted only when it
@@ -221,7 +221,8 @@ export const story: Story = {
         uncover the compass bug described above, directly on the chip.
       </p>
       <p>
-        The code is private for now, so there’s no public repository to link.
+        PS. The code is private for now, so there’s no public repository to
+        link.
       </p>
     </>
   ),

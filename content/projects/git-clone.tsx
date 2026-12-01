@@ -7,23 +7,28 @@ export const story: Story = {
   body: () => (
     <>
       <p>
-        git-clone solves a small but recurring annoyance: forgetting where you
-        cloned a repository. Give it a repository URL, and it clones the repo
-        into a predictable location:{" "}
-        <code>~/code/&lt;host&gt;/&lt;org&gt;/&lt;repo&gt;</code>. It creates
-        the necessary directories along the way, so everything from GitHub
-        ends up under <code>~/code/github.com</code>, regardless of which
-        directory you’re currently in.
+        Where did I clone that repository? If you work with lots of them, you
+        know the question. Maybe it’s in your home directory, maybe in some
+        projects folder, maybe wherever you happened to be when you ran{" "}
+        <code>git clone</code>.
       </p>
       <p>
-        It understands the usual ways of specifying a repository, whether
-        through HTTPS, SSH, or a shorthand like{" "}
-        <code>github.com/org/repo</code>. Once the clone is complete, it
-        prints the resulting path, making it easy to clone a repo and{" "}
-        <code>cd</code> into it in a single command. If cloning fails, it
-        cleans up any partially created directories instead of leaving a mess
-        behind. You can also change the base directory using an environment
-        variable.
+        git-clone makes the question go away by putting every repository in a
+        predictable place. Give it a repository URL, and it clones the repo into{" "}
+        <code>~/code/&lt;host&gt;/&lt;org&gt;/&lt;repo&gt;</code>, creating the
+        directories along the way. Everything from GitHub ends up under{" "}
+        <code>~/code/github.com</code>, no matter which directory you’re in.
+      </p>
+      <p>
+        It takes a repository however you’d normally write it: an HTTPS URL, an
+        SSH address, or a shorthand like <code>github.com/org/repo</code>. When
+        the clone is done, it prints the path, so cloning a repo and stepping
+        into it is a single command:{" "}
+        <code>cd $(git-clone github.com/org/repo)</code>. If a clone fails, it
+        removes the directories it created instead of leaving a mess behind.
+        And if you’d rather keep your code somewhere else, the{" "}
+        <code>GIT_CLONE_ROOT</code> environment variable moves the base
+        directory.
       </p>
     </>
   ),
