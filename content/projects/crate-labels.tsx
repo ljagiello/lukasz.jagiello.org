@@ -247,6 +247,25 @@ function CamelotWheel() {
   );
 }
 
+// Key scores on GiantSteps Key (604 Beatport previews), best weighted score
+// first. rekordbox (2015) and Mixed In Key 7: Knees et al.'s 2015 tests, from
+// the GiantSteps results table. Mixed In Key 8.3 and rekordbox 7: the
+// MusicalKeyCNN README, which lists that rekordbox as "7.12" (likely 7.1.2;
+// there is no 7.12 release). Korzeniowski and Widmer: their paper. Mixed In Key 12:
+// the owner's own run. crate-labels: the single pre-registered runs in the
+// app's key notes (web/src/key/cnn/INTEGRATION.md). "Unrelated" is the share of
+// answers that are not the key, a fifth, the relative or the parallel.
+const keyScores = [
+  { name: "rekordbox (2015)", exact: "71.9%", weighted: "79.6", unrelated: "6.8%" },
+  { name: "Mixed In Key 12 (my own run)", exact: "70.4%", weighted: "76.5", unrelated: "13.1%" },
+  { name: "Mixed In Key 8.3", exact: "69.4%", weighted: "75.7", unrelated: "13.7%" },
+  { name: "crate-labels key network", exact: "69.0%", weighted: "75.4", unrelated: "13.7%", ours: true },
+  { name: "Korzeniowski and Widmer’s network", exact: "67.9%", weighted: "74.6", unrelated: "–" },
+  { name: "Mixed In Key 7 (2015)", exact: "67.2%", weighted: "74.6", unrelated: "12.6%" },
+  { name: "crate-labels classical estimator (earlier version)", exact: "57.9%", weighted: "66.9", unrelated: "–" },
+  { name: "rekordbox 7", exact: "56.8%", weighted: "65.5", unrelated: "20.4%" },
+];
+
 // The write-up on /projects/crate-labels. See index.ts for the fields.
 export const story: Story = {
   tagline: "Vinyl DJ labels with BPM and key from audio",
@@ -787,41 +806,91 @@ export const story: Story = {
         For the final score, the network was tested once on GiantSteps Key{" "}
         (<a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>),
         a different set from GiantSteps-MTG Key: 604 Beatport previews it never
-        trained on, though earlier versions were scored on it too. It
-        named 69.0% of the keys exactly.{" "}
+        trained on, though earlier versions were scored on it too. Two numbers
+        matter. One is the share of keys it gets exactly right. The other is the
+        weighted score from{" "}
         <a href="https://web.archive.org/web/20240715181744/https://www.music-ir.org/mirex/wiki/2017:Audio_Key_Detection">
           MIREX
-        </a>, the research community’s yearly evaluation, also has a weighted
-        score: full credit for the right key, half for a fifth away, 0.3 for the
-        relative key, and 0.2 for the parallel key. On that, the network scored
-        75.4. On the same set, Korzeniowski and Widmer report 67.9% and 74.6 for
-        their own network. When Knees and colleagues published the set in 2015,
-        they also tested the DJ software of the day: Mixed In Key 7 scored 67.2%
-        and 74.6, and rekordbox 71.9% and 79.6. Newer versions have been tested
-        on it since, and the table in the{" "}
+        </a>
+        , the research community’s yearly evaluation: full credit for the right
+        key, half for a fifth away, 0.3 for the relative key, and 0.2 for the
+        parallel key. Here’s the network next to everything else I could find
+        scored on the same tracks:
+      </p>
+      <div
+        className="score-table"
+        role="region"
+        aria-label="Key detection scores on GiantSteps Key"
+        tabIndex={0}
+      >
+        <table>
+          <caption>
+            Key detection on GiantSteps Key, 604 previews, best weighted score
+            first
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Detector</th>
+              <th scope="col">Exact keys</th>
+              <th scope="col">Weighted (MIREX)</th>
+              <th scope="col">Unrelated key</th>
+            </tr>
+          </thead>
+          <tbody>
+            {keyScores.map((row) => (
+              <tr key={row.name} className={row.ours ? "score-ours" : undefined}>
+                <th scope="row">{row.name}</th>
+                <td>{row.exact}</td>
+                <td>{row.weighted}</td>
+                <td>{row.unrelated}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Knees and colleagues tested rekordbox and Mixed In Key 7 when they
+        published the set in 2015. Mixed In Key 8.3 and rekordbox 7 (listed as
+        7.12) come from the table in the{" "}
         <a href="https://github.com/a1ex90/MusicalKeyCNN">MusicalKeyCNN</a>{" "}
-        project has Mixed In Key 8.3 at 69.4% and 75.7, and rekordbox 7.12 at
-        only 56.8% and 65.5. An earlier version of my classical estimator, on
-        its own, scored 57.9%.
+        project, Korzeniowski and Widmer report their own network, and I ran
+        Mixed In Key 12 myself. The last column is the share of answers that
+        aren’t the key, a fifth, the relative, or the parallel; a dash means
+        nobody published it.
       </p>
       <p>
         Before anyone gets too excited: with only 604 tracks, the network’s true
         exact score could plausibly be anywhere from roughly 65% to 73% (a 95%
         confidence interval). So on exact keys, it’s on par with Korzeniowski
-        and Widmer’s network and both versions of Mixed In Key, and clearly
-        ahead of rekordbox 7.12 and my classical estimator. The odd one out is
-        the 2015 rekordbox: it’s on par on exact keys, but on the weighted score
-        it’s clearly ahead, and I haven’t caught it yet.
+        and Widmer’s network and every version of Mixed In Key, and clearly
+        ahead of rekordbox 7 and my classical estimator.
       </p>
       <p>
-        More than half of the mistakes land on closely related keys. With the
-        previous weights, the last ones measured this way, 7.6% of answers were
-        a fifth away and 7.0% the relative key, both neighbors on the wheel, and
-        3.6% were the parallel key. So the app offers the fifths and the
-        relative key as one-click alternatives, and the parallel key when the
-        network rates it highly. The network’s weak spot is major keys: in
-        cross-validation on GiantSteps-MTG Key, which is two-thirds minor, it
-        gets 45.1% of major keys right, against 78.6% of minor ones.
+        The odd one out is the 2015 rekordbox. On exact keys it’s within reach,
+        but on the weighted score it’s clearly ahead, and the last column shows
+        why: when it’s wrong, it’s almost always wrong by a neighbor. Only 6.8%
+        of its answers are unrelated to the right key, while the network, like
+        every Mixed In Key, has about twice that. Some of those aren’t really
+        mistakes. Daniel G. Camhi and Ángel Faraldo later re-annotated the set
+        as{" "}
+        <a href="https://doi.org/10.5281/zenodo.4153506">GiantSteps+</a>, and
+        for 30 of the network’s 83 unrelated answers, the new label is exactly
+        the key the network gave. On the 450 tracks GiantSteps+ gives one clear
+        key, the network scores 86.2%. Nobody has scored the 2015 rekordbox
+        against GiantSteps+, though, so I can’t tell how much of its lead is in
+        the labels.
+      </p>
+      <p>
+        More than half of the network’s mistakes land on closely related keys:
+        7.6% of its answers are a fifth away and 6.3% the relative key, both
+        neighbors on the wheel, and 3.3% are the parallel key. So the app offers
+        the fifths and the relative key as one-click alternatives, and the
+        parallel key when the network rates it highly. The real weak spot is
+        major keys. In cross-validation on GiantSteps-MTG Key, which is
+        two-thirds minor, the network gets 45.1% of major keys right, against
+        78.6% of minor ones. On GiantSteps Key it’s 39 of the 93 major keys,
+        against 378 of the 511 minor ones, and Mixed In Key 12 does no better,
+        with 35 of the 93.
       </p>
       <p>
         Two ideas didn’t make the cut: self-supervised pre-training on unlabeled
@@ -1074,10 +1143,18 @@ export const story: Story = {
           . The weighted score.
         </li>
         <li>
+          Faraldo,{" "}
+          <a href="https://doi.org/10.5281/zenodo.4153506">
+            GiantSteps+ EDM Key Dataset
+          </a>
+          , Zenodo, 2017. Daniel G. Camhi and Ángel Faraldo’s re-annotation of
+          GiantSteps Key, used to recheck the network’s unrelated answers.
+        </li>
+        <li>
           Sommer,{" "}
           <a href="https://github.com/a1ex90/MusicalKeyCNN">MusicalKeyCNN</a>,
           GitHub. A key network inspired by Korzeniowski and Widmer’s; its README
-          scores Mixed In Key 8.3 and rekordbox 7.12 on GiantSteps Key.
+          scores Mixed In Key 8.3 and rekordbox 7 on GiantSteps Key.
         </li>
       </ul>
       <h3>Tried, not shipped</h3>

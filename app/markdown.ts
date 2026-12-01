@@ -1,9 +1,9 @@
-import { Children, isValidElement, type ReactNode } from "react";
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { site } from "@/content/site";
 
 type ProseProps = { children?: ReactNode; href?: string; start?: number };
 
-// Turns prose (paragraphs of text, section headings, lists, links, bold and
+// Turns prose (paragraphs of text, section headings, lists, tables, links, bold and
 // inline code) into Markdown, so llms.txt and llms-full.txt carry the same
 // words as the pages without a second copy. Pictures are left out. Site-relative links
 // become absolute, since the files are read on their own.
@@ -51,6 +51,38 @@ export function toMarkdown(node: ReactNode): string {
         return `${marker} ${body}`;
       });
     return `${items.join("\n")}\n\n`;
+  }
+  // A table becomes a Markdown table, its first row the header, with its
+  // caption as a line above it.
+  if (node.type === "table") {
+    let caption = "";
+    const rows: string[][] = [];
+    const visit = (children: ReactNode) => {
+      Children.forEach(children, (child) => {
+        if (!isValidElement<ProseProps>(child)) {
+          return;
+        }
+        if (child.type === "caption") {
+          caption = toMarkdown(child.props.children).trim();
+        } else if (child.type === "tr") {
+          rows.push(
+            Children.toArray(child.props.children)
+              .filter((cell): cell is ReactElement<ProseProps> => isValidElement<ProseProps>(cell))
+              .map((cell) => toMarkdown(cell.props.children).trim().replaceAll("|", "\\|")),
+          );
+        } else {
+          visit(child.props.children);
+        }
+      });
+    };
+    visit(node.props.children);
+    const [head, ...body] = rows;
+    if (head === undefined) {
+      return "";
+    }
+    const line = (cells: string[]) => `| ${cells.join(" | ")} |`;
+    const table = [line(head), line(head.map(() => "---")), ...body.map(line)].join("\n");
+    return `${caption === "" ? "" : `${caption}\n\n`}${table}\n\n`;
   }
   // An <a> or a next/link <Link>.
   const { href } = node.props;
