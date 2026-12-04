@@ -53,19 +53,25 @@ the other IndexNow engines to recrawl the sitemap. Its key is
 
 ## DNS
 
-`infra/` is an OpenTofu config that manages only the `lukasz` CNAME (plus an
-optional `_vercel` TXT record) in the existing `jagiello.org` zone, so the
-apex mail records are left alone.
+`infra/` is an OpenTofu config for two zones:
+
+- Route53 `jagiello.org`: only the `lukasz` CNAME (plus an optional `_vercel`
+  TXT record), so the apex mail records are left alone.
+- Cloudflare `jagiello.dev`: every DNS record, and the redirect rule that sends
+  `jagiello.dev` and `www.jagiello.dev` here. Change them here, not in the
+  dashboard, or the next apply reverts them.
 
 ```sh
 cd infra
+export CLOUDFLARE_API_TOKEN=…  # jagiello.dev: Zone Read, DNS Edit, Dynamic URL Redirects Edit
 tofu init
 tofu plan
 tofu apply
 ```
 
 State is local (`infra/terraform.tfstate`, git-ignored). If it is lost, run
-`tofu import aws_route53_record.site <ZONE_ID>_lukasz.jagiello.org_CNAME`.
+`tofu import aws_route53_record.site <ZONE_ID>_lukasz.jagiello.org_CNAME`; the
+Cloudflare resources import themselves through the `import` blocks.
 
 ## Dependency updates
 
