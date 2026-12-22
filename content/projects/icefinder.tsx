@@ -13,6 +13,9 @@ const figureSizes = "(min-width: 960px) 700px, 100vw";
 export const story: Story = {
   tagline: "A pendant that points you toward your friends",
   published: "2026-11-05T17:01:17-08:00",
+  searchTitle: "IceFinder: A friend-finding pendant for Burning Man",
+  searchDescription:
+    "Building an LED pendant that points toward your friends at Burning Man: GPS, compass and mesh design, firmware, and bench test results.",
   image: {
     file: render,
     path: "/img/icefinder.webp",

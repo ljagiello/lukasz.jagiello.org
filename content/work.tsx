@@ -32,9 +32,11 @@ export const work = {
   title: "Work with me",
   // The page's heading.
   headline: "Fractional engineering leadership for teams taking AI agents to production",
-  // Search result and link preview title. Under 60 characters so Google
-  // doesn't cut it, with the name and the role people search for up front.
-  searchTitle: "Lukasz Jagiello: Fractional Head of Platform for AI agents",
+  // Search result and link preview title, with the name first. Google cuts
+  // titles at about 580 px; this one is about 530. "Fractional head of
+  // platform" brings up lists of staffing platforms there, while
+  // "architecture review" brings up people offering the same work.
+  searchTitle: "Lukasz Jagiello: AI agent architecture review, fractional lead",
   // Search result and link preview description, under 160 characters.
   description:
     "Lukasz Jagiello helps teams take AI agents to production: a fixed-fee Agent Platform Review, a fractional Head of Platform retainer, and team workshops.",

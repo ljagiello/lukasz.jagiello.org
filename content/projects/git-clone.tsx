@@ -4,6 +4,8 @@ import type { Story } from "./index";
 export const story: Story = {
   tagline: "Every repo in a predictable place",
   published: "2026-11-05T16:41:20-08:00",
+  searchDescription:
+    "Clones any Git URL into ~/code/host/org/repo and prints the path, so cloning a repo and stepping into it is a single command.",
   body: () => (
     <>
       <p>

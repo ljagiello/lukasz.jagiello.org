@@ -1,5 +1,7 @@
 // The "about" prose under the header. Plain JSX so it can carry inline links.
 
+import Link from "next/link";
+
 export function About() {
   return (
     <>
@@ -12,7 +14,7 @@ export function About() {
       <p>
         Outside of work, I play{" "}
         <a href="https://ctftime.org/team/57347/">CTFs</a> and build{" "}
-        <a href="https://github.com/ljagiello/ctf-skills">ctf-skills</a>, an
+        <Link href="/projects/ctf-skills">ctf-skills</Link>, an
         open-source collection of skills that helps coding agents solve CTF
         challenges. I’ve always enjoyed taking things apart to understand how
         they work, whether it’s firmware, wire protocols, or whatever gadget
@@ -22,9 +24,10 @@ export function About() {
       <p>
         At Burning Man, I’m part of{" "}
         <a href="https://www.titanicsend.com/">Titanic’s End</a>, the crew
-        behind the Iceberg art car. My latest project is IceFinder, a light-up
-        pendant that points you toward your friends, making it easier to find
-        each other in the chaos of the playa.
+        behind the Iceberg art car. My latest project is{" "}
+        <Link href="/projects/icefinder">IceFinder</Link>, a light-up pendant
+        that points you toward your friends, making it easier to find each
+        other in the chaos of the playa.
       </p>
       <p>
         I’m also a vinyl collector, mostly breakbeat hardcore and jungle, with a
