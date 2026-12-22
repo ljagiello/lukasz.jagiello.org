@@ -112,9 +112,9 @@ export function WorkIntro() {
         I co-founded Tempest Labs, where we built Friday AI, a platform for
         running AI agents with a local-first runtime and MCP tool integrations
         across multiple LLM providers. I led engineering, building everything
-        from the runtime itself to production infrastructure (Kubernetes and GKE
-        since 2019), HashiCorp Vault, and the underlying cost model. I also
-        maintain{" "}
+        from the runtime itself to production infrastructure (Kubernetes and
+        GKE, which I’ve worked with since 2019), HashiCorp Vault, and the
+        underlying cost model. I also maintain{" "}
         <Link href="/projects/ctf-skills">ctf-skills</Link>, an
         open-source library of agent skills with an evaluation suite that lets
         coding agents solve CTF challenges.

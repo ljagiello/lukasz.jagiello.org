@@ -1,4 +1,6 @@
+import Image from "next/image";
 import photo from "@/public/img/totem-compass.webp";
+import referenceBoard from "@/public/img/totem-compass-reference-board.webp";
 import type { Story } from "./index";
 
 // The write-up on /projects/totem-compass. See index.ts for the fields.
@@ -46,10 +48,36 @@ export const story: Story = {
         and exchanges status updates with it over the mesh.
       </p>
       <p>
+        I also opened one up. A Totem v3.5 is built around an ESP32-WROOM-32E
+        module, a <span className="whitespace-nowrap">u-blox MAX-M10S</span>{" "}
+        satellite receiver, and an ICM-20948, which combines the motion sensor
+        and the compass in one chip. The ring has 60 LEDs, with seven more
+        under the crystal. The{" "}
+        <a href="https://totem-cb8b3887.mintlify.app/reference/hardware">
+          hardware page
+        </a>{" "}
+        lists every part I could identify, and I used it to design a reference
+        board of my own.
+      </p>
+      <figure className="project-figure project-figure-narrow">
+        <Image
+          src={referenceBoard}
+          alt="3D render of the radio side of the reference board: an ESP32 module above a u-blox satellite receiver, with a USB-C port, a battery connector and two buttons"
+          sizes="(min-width: 960px) 458px, 100vw"
+        />
+        <figcaption>
+          The radio side of my reference board, as a 3D render. It has the
+          Totem’s outline and main parts, but the circuit and layout are mine.
+        </figcaption>
+      </figure>
+      <p>
         This is independent research, not affiliated with or endorsed by Totem
         Labs. The firmware analysis is entirely static, and both tools have
-        only been tested against my own Totem. They’re deliberately designed
-        not to interact with or affect other people’s devices nearby.
+        only been tested against my own Totem. In <code>totemctl</code>,
+        that covers scanning, reading its status, and the compass lock; the
+        other commands, such as renaming, have only been through automated
+        tests. Both are deliberately designed not to interact with or affect
+        other people’s devices nearby.
       </p>
     </>
   ),

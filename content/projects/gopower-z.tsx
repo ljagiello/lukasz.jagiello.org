@@ -48,6 +48,7 @@ export const story: Story = {
           loop
           muted
           playsInline
+          controls
           aria-label="The powerz dashboard updating live: voltage, current and power with their ranges, energy and charge, the CC and D+/D− lines, and a power graph with a burst every four seconds"
         >
           <source

@@ -299,7 +299,11 @@ export const story: Story = {
         the key, and, if you like, a QR code that opens the record’s Discogs
         page. It prints on Bluetooth thermal label printers, or on any printer
         through the browser’s print dialog, and it’s free at{" "}
-        <a href="https://crate.jagiello.dev/">crate.jagiello.dev</a>.
+        <a href="https://crate.jagiello.dev/">crate.jagiello.dev</a>. There’s
+        also a free{" "}
+        <a href="https://apps.apple.com/app/crate-labels/id6845381604">
+          iPhone app
+        </a>.
       </p>
 
       <h2>How a label gets made</h2>
@@ -807,6 +811,8 @@ export const story: Story = {
         if the network’s weights can’t load, the classical estimator answers on
         its own.
       </p>
+
+      <h2>How the key compares with Mixed In Key and rekordbox</h2>
       <p>
         For the final score, the network was tested once on GiantSteps Key{" "}
         (<a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>),
