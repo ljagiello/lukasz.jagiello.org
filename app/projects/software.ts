@@ -13,7 +13,7 @@ export function softwareSourceCode(project: Project) {
     {
       "@type": "SoftwareSourceCode",
       ...(page ? { "@id": `${page}#software` } : {}),
-      name: project.name,
+      name: project.codeName ?? project.name,
       description: project.description,
       codeRepository: project.repo,
       url: project.url ?? page ?? project.repo,

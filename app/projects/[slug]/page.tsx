@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { type ProjectPage, projectPages } from "@/content/projects";
+import { type ProjectPage, projectPages, searchImage } from "@/content/projects";
 import { languages, languageText, site } from "@/content/site";
 import { home, personRef, siteNodes, websiteRef } from "../../schema";
 import { softwareSourceCode } from "../software";
@@ -71,7 +71,11 @@ const bare = (href: string) => href.replace(/^https:\/\//, "").replace(/\/$/, ""
 export default async function Project({ params }: PageProps<"/projects/[slug]">) {
   const project = await findProject(params);
   const Body = project.body;
-  const others = projectPages.filter((page) => page.slug !== project.slug);
+  // Projects of the same kind first, otherwise in the home page's order.
+  const sameKind = (page: ProjectPage) => Number(page.category === project.category);
+  const others = projectPages
+    .filter((page) => page.slug !== project.slug)
+    .sort((a, b) => sameKind(b) - sameKind(a));
 
   const url = `${site.url}${project.path}`;
   const title = titleOf(project);
@@ -79,14 +83,15 @@ export default async function Project({ params }: PageProps<"/projects/[slug]">)
   // Empty for a private project (no repo), which then has no `about`.
   const software = softwareSourceCode(project);
   const ogImage = `${url}/opengraph-image`;
-  const image = project.image
+  const picture = searchImage(project);
+  const image = picture
     ? {
         "@type": "ImageObject",
         "@id": `${url}#image`,
-        url: new URL(project.image.path, site.url).toString(),
-        width: project.image.file.width,
-        height: project.image.file.height,
-        caption: project.image.alt,
+        url: new URL(picture.path, site.url).toString(),
+        width: picture.file.width,
+        height: picture.file.height,
+        caption: picture.alt,
       }
     : null;
   const jsonLd = {
@@ -154,8 +159,12 @@ export default async function Project({ params }: PageProps<"/projects/[slug]">)
               <Link href="/#projects">Side projects</Link>{" "}
               <span aria-hidden="true">/</span> <span>{project.name}</span>
             </p>
-            <h1>{project.name}</h1>
-            <p className="project-tagline">{project.tagline}</p>
+            {/* The tagline is part of the heading, as on the home page, so it
+                says what the project is and not just its name. */}
+            <h1>
+              {project.name}{" "}
+              <span className="project-tagline">{project.tagline}</span>
+            </h1>
           </header>
 
           <div className="project-layout">
@@ -208,8 +217,9 @@ export default async function Project({ params }: PageProps<"/projects/[slug]">)
             <ul>
               {others.map((page) => (
                 <li key={page.slug}>
-                  <Link href={page.path}>{page.name}</Link>{" "}
-                  <span>{page.tagline}</span>
+                  <Link href={page.path}>
+                    <strong>{page.name}</strong> <span>{page.tagline}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
