@@ -3,20 +3,20 @@
 // each such change lands on main, so don't edit it by hand.
 export const updated = {
   // site.ts, about.tsx and the photo
-  home: "2026-12-01T13:19:26-08:00",
-  // site.ts and work.tsx
-  work: "2026-12-01T13:19:26-08:00",
+  home: "2026-12-22T00:27:56-08:00",
+  // work.tsx
+  work: "2026-12-22T00:28:01-08:00",
   // Each project page: site.ts, its own file in projects/ and its pictures
   projects: {
-    "airdash": "2026-12-01T14:07:48-08:00",
-    "crate-labels": "2026-12-01T13:19:26-08:00",
-    "ctf-skills": "2026-12-01T14:07:48-08:00",
-    "git-clone": "2026-12-01T14:07:48-08:00",
-    "gopower-z": "2026-12-01T14:07:48-08:00",
-    "icefinder": "2026-12-01T14:07:48-08:00",
-    "lastwar-client": "2026-12-01T14:07:48-08:00",
-    "poo-math": "2026-12-01T14:07:48-08:00",
-    "totem-compass": "2026-12-01T14:07:48-08:00",
-    "yamaha-cli": "2026-12-01T14:07:48-08:00",
+    "airdash": "2026-12-22T00:28:01-08:00",
+    "crate-labels": "2026-12-22T00:28:01-08:00",
+    "ctf-skills": "2026-12-22T00:27:56-08:00",
+    "git-clone": "2026-12-22T00:27:56-08:00",
+    "gopower-z": "2026-12-22T00:28:01-08:00",
+    "icefinder": "2026-12-22T00:27:56-08:00",
+    "lastwar-client": "2026-12-22T00:27:56-08:00",
+    "poo-math": "2026-12-22T00:27:56-08:00",
+    "totem-compass": "2026-12-22T00:28:01-08:00",
+    "yamaha-cli": "2026-12-22T00:27:56-08:00",
   },
 };
