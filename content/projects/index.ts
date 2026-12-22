@@ -71,6 +71,13 @@ export type ProjectPage = Project &
     modified: string;
   };
 
+// The picture, if it's big enough for search results: Google asks for at least
+// 50,000 pixels (width × height). A smaller one, such as airdash's menu bar
+// strip, still shows on the page but stays out of the structured data and the
+// sitemap.
+export const searchImage = ({ image }: Story) =>
+  image && image.file.width * image.file.height >= 50_000 ? image : undefined;
+
 export const projectPath = (slug: string) => `/projects/${slug}`;
 
 // The content-date workflow adds a new project's date after it lands on main;

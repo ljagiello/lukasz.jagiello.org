@@ -4,8 +4,9 @@ import type { Story } from "./index";
 export const story: Story = {
   tagline: "Control a Yamaha receiver from the terminal",
   published: "2026-11-05T16:41:20-08:00",
+  searchTitle: "yamaha-cli: Control MusicCast receivers from the terminal",
   searchDescription:
-    "Control a Yamaha MusicCast receiver from the command line. It finds the receiver on your network and handles volume, inputs, radio and multi-room audio.",
+    "Control a Yamaha MusicCast receiver from the command line: volume, inputs, radio and multi-room audio, with JSON output for scripts.",
   docs: "https://ljagiello.github.io/yamaha-cli/",
   body: () => (
     <>

@@ -53,6 +53,10 @@ export function GET() {
   ].join("\n\n");
 
   return new Response(`${body}\n`, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      // It repeats every page; searchers should land on the pages.
+      "X-Robots-Tag": "noindex",
+    },
   });
 }

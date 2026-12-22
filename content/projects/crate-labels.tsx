@@ -275,9 +275,9 @@ const keyScores = [
 export const story: Story = {
   tagline: "Vinyl DJ labels with BPM and key from audio",
   published: "2026-12-01T01:30:43-08:00",
-  searchTitle: "crate-labels: DJ vinyl labels with BPM and key detection",
+  searchTitle: "crate-labels: Key detection vs Mixed In Key and rekordbox",
   searchDescription:
-    "How crate-labels, a web app that prints DJ labels for vinyl records, detects tempo and key in the browser, and the research papers behind it.",
+    "How crate-labels finds BPM and key in the browser, and how its key detection scores against Mixed In Key 12 and rekordbox 7 on 604 tracks.",
   image: {
     file: screenshot,
     path: "/img/crate-labels.webp",
@@ -378,7 +378,7 @@ export const story: Story = {
           jumps whenever a new sound starts, such as a kick, a snare, or a new
           note. A note that wobbles or slides can look like a string of new
           hits, so, following{" "}
-          <a href="https://dafx.de/paper-archive/2013/papers/09.dafx2013_submission_12.pdf">
+          <a href="https://web.archive.org/web/20261001131634/https://www.dafx.de/paper-archive/2013/papers/09.dafx2013_submission_12.pdf">
             Böck and Widmer’s SuperFlux (2013)
           </a>, each band is compared with the loudest neighboring band a moment
           earlier. The envelope is also split into lows (kick and bass, under
@@ -945,7 +945,7 @@ export const story: Story = {
       <ul className="refs">
         <li>
           Böck and Widmer,{" "}
-          <a href="https://dafx.de/paper-archive/2013/papers/09.dafx2013_submission_12.pdf">
+          <a href="https://web.archive.org/web/20261001131634/https://www.dafx.de/paper-archive/2013/papers/09.dafx2013_submission_12.pdf">
             “Maximum filter vibrato suppression for onset detection”
           </a>
           , DAFx 2013. SuperFlux: the onset envelope’s maximum filter.

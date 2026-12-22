@@ -1,9 +1,10 @@
 name: IndexNow
 
-# After each production deploy, ask the IndexNow search engines (Bing, Yandex,
-# Seznam, Naver and others) to recrawl every page in the sitemap, so nobody has
-# to submit them by hand. Google doesn't use IndexNow; it goes by the sitemap's
-# lastmod.
+# After a production deploy, ask the IndexNow search engines (Bing, Yandex,
+# Seznam, Naver and others) to recrawl the pages whose content just changed, so
+# nobody has to submit them by hand. Deploys that change no content, such as
+# dependency updates, submit nothing; a manual run submits every page. Google
+# doesn't use IndexNow; it goes by the sitemap's lastmod.
 #
 # Vercel reports deploys as a commit status named "Vercel", not as GitHub
 # deployments, and a successful one on a main commit is a production deploy.
@@ -34,6 +35,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Ping IndexNow
+        env:
+          ALL: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           # The key is the name and the content of public/<key>.txt, which
           # proves the site owns it. It isn't a secret.
@@ -42,12 +45,21 @@ jobs:
             if [[ $name =~ ^[0-9a-f]{32}$ ]]; then key=$name; fi
           done
           : "${key:?no IndexNow key file in public/}"
-          # Every URL in the live sitemap, so new pages (a project, /work) get
+          # From the live sitemap, so new pages (a project, /work) get
           # submitted without editing this file. The deploy that triggered
-          # this run is already live, so the sitemap is current.
+          # this run is already live, so the sitemap is current. The dates in
+          # it are the content's own (see content-date.yml), and a day leaves
+          # room for a slow deploy.
           curl -sSf https://lukasz.jagiello.org/sitemap.xml \
-            | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's/<\/loc>//' > urls.txt
-          [ -s urls.txt ] || { echo "No URLs in the sitemap"; exit 1; }
+            | awk -F'[<>]' '$2 == "loc" { loc = $3 } $2 == "lastmod" { print loc, $3 }' > pages.txt
+          [ -s pages.txt ] || { echo "No pages in the sitemap"; exit 1; }
+          since=$(date -d '1 day ago' +%s)
+          while read -r loc lastmod; do
+            if [ "$ALL" = true ] || [ "$(date -d "$lastmod" +%s)" -ge "$since" ]; then
+              echo "$loc"
+            fi
+          done < pages.txt > urls.txt
+          [ -s urls.txt ] || { echo "No page changed in the last day"; exit 0; }
           cat urls.txt
           jq -n --arg key "$key" --rawfile urls urls.txt '{
             host: "lukasz.jagiello.org",

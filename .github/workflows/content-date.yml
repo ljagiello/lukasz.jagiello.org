@@ -43,7 +43,9 @@ jobs:
           # the page that shows it, here and in the comments below.
           stamp() { git log -1 --format=%cI -- "$@"; }
           home=$(stamp content/site.ts content/about.tsx public/photo.jpg)
-          work=$(stamp content/site.ts content/work.tsx)
+          # Not site.ts, which /work uses only for the name and links: a new
+          # project card would otherwise redate it.
+          work=$(stamp content/work.tsx)
           {
             echo "// When each page's content last changed: the time of the last commit to the"
             echo "// files it's built from. The content-date workflow rewrites this file after"
@@ -51,7 +53,7 @@ jobs:
             echo "export const updated = {"
             echo "  // site.ts, about.tsx and the photo"
             echo "  home: \"$home\","
-            echo "  // site.ts and work.tsx"
+            echo "  // work.tsx"
             echo "  work: \"$work\","
             echo "  // Each project page: site.ts, its own file in projects/ and its pictures"
             echo "  projects: {"

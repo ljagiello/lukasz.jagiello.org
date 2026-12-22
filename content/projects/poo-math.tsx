@@ -5,9 +5,9 @@ import type { Story } from "./index";
 export const story: Story = {
   tagline: "A Burning Man RV pump-out planner",
   published: "2026-11-05T16:41:20-08:00",
-  searchTitle: "Poo Math: Burning Man RV pump-out and water planner",
+  searchTitle: "Poo Math: Simulating 1,000 Burning Man weeks of RV tanks",
   searchDescription:
-    "Plan Burning Man RV pump-outs and water refills. Poo Math simulates a thousand possible weeks to predict when your tanks fill, then drafts your RV survey reply.",
+    "How Poo Math models RV water use, then simulates 1,000 Burning Man weeks to show when the tanks fill and what rain does to the risk.",
   image: {
     file: screenshot,
     path: "/img/poo-math.webp",

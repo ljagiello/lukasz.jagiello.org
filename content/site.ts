@@ -35,6 +35,9 @@ export type Project = {
   // projects/<slug>.tsx. A private project can have one too; it just shows no
   // source link. Omit to leave the project without a page.
   slug?: string;
+  // Structured data only: the name of his own code, when the card is named
+  // after someone else's product. Defaults to `name`.
+  codeName?: string;
 };
 
 export const site = {
@@ -56,8 +59,8 @@ export const site = {
     "Engineering leader in the San Francisco Bay Area, CTF player and author of ctf-skills. ljagiello on GitHub, Keybase, Reddit, HackerOne and Hack The Box; lukaszjagiello on LinkedIn and Instagram; lcfpl on X; jagiello_lukasz on Pinterest.",
   // Which handle he uses where, for llms.txt.
   handles: [
-    "ljagiello on GitHub, Keybase, Reddit, HackerOne, Hack The Box, Hacker News, Docker Hub and Bandcamp",
-    "lukaszjagiello on LinkedIn and Instagram",
+    "ljagiello on GitHub, Keybase, Reddit, HackerOne, Hack The Box, Hacker News, Docker Hub, Bandcamp and Speaker Deck",
+    "lukaszjagiello on LinkedIn, Instagram and SlideShare",
     "lcfpl on X",
     "jagiello_lukasz on Pinterest",
     "jagiello.org on Bluesky",
@@ -118,6 +121,8 @@ export const site = {
       href: "https://news.ycombinator.com/user?id=ljagiello",
     },
     { label: "Docker Hub", href: "https://hub.docker.com/u/ljagiello" },
+    { label: "SlideShare", href: "https://www.slideshare.net/lukaszjagiello" },
+    { label: "Speaker Deck", href: "https://speakerdeck.com/ljagiello" },
     // ljagiello and lukaszjagiello on Pinterest are other people.
     { label: "Pinterest", href: "https://www.pinterest.com/jagiello_lukasz/" },
   ],
@@ -224,6 +229,8 @@ export const projects: Project[] = [
     year: "2026",
     repo: "https://github.com/ljagiello/totem-compass",
     slug: "totem-compass",
+    // The Totem Compass itself is made by Totem Labs.
+    codeName: "totem-compass",
   },
   {
     name: "yamaha-cli",

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projectPages } from "@/content/projects";
+import { projectPages, searchImage } from "@/content/projects";
 import { site } from "@/content/site";
 import { work } from "@/content/work";
 
@@ -19,14 +19,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...projectPages.map((project) => ({
-      url: `${site.url}${project.path}`,
-      lastModified: project.modified,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-      ...(project.image
-        ? { images: [new URL(project.image.path, site.url).toString()] }
-        : {}),
-    })),
+    ...projectPages.map((project) => {
+      const image = searchImage(project);
+      return {
+        url: `${site.url}${project.path}`,
+        lastModified: project.modified,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+        ...(image ? { images: [new URL(image.path, site.url).toString()] } : {}),
+      };
+    }),
   ];
 }

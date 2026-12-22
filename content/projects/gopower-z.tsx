@@ -38,8 +38,8 @@ export const story: Story = {
       </p>
       <figure className="project-figure">
         {/* Plays only when motion is allowed: with reduced motion no source
-            matches, so the poster stays and the clip isn't downloaded. WebM
-            first, as recorded; the MP4 is for browsers without VP9. */}
+            matches, so the poster stays and the clip isn't downloaded. MP4
+            first: it looks the same as the WebM at half the size. */}
         <video
           poster="/img/gopower-z-dashboard.webp"
           width={1180}
@@ -51,13 +51,13 @@ export const story: Story = {
           aria-label="The powerz dashboard updating live: voltage, current and power with their ranges, energy and charge, the CC and D+/D− lines, and a power graph with a burst every four seconds"
         >
           <source
-            src="/img/gopower-z-dashboard.webm"
-            type="video/webm"
+            src="/img/gopower-z-dashboard.mp4"
+            type="video/mp4"
             media="(prefers-reduced-motion: no-preference)"
           />
           <source
-            src="/img/gopower-z-dashboard.mp4"
-            type="video/mp4"
+            src="/img/gopower-z-dashboard.webm"
+            type="video/webm"
             media="(prefers-reduced-motion: no-preference)"
           />
         </video>
