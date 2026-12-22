@@ -65,6 +65,12 @@ export async function generateMetadata({
   };
 }
 
+// "Dec 1, 2026", in his time zone, which the dates' UTC offsets come from.
+const day = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeZone: "America/Los_Angeles",
+});
+
 // Strips the scheme for display, e.g. "github.com/ljagiello/ctf-skills".
 const bare = (href: string) => href.replace(/^https:\/\//, "").replace(/\/$/, "");
 
@@ -190,6 +196,14 @@ export default async function Project({ params }: PageProps<"/projects/[slug]">)
                 <div>
                   <dt>Started</dt>
                   <dd>{project.year}</dd>
+                </div>
+                <div>
+                  <dt>Page updated</dt>
+                  <dd>
+                    <time dateTime={project.modified}>
+                      {day.format(new Date(project.modified))}
+                    </time>
+                  </dd>
                 </div>
                 {links.map((link) => (
                   <div key={link.label}>

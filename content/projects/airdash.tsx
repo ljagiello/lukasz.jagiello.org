@@ -31,6 +31,13 @@ export const story: Story = {
         It runs on Apple Silicon Macs.
       </p>
       <p>
+        By default, it shows the first monitor on your AirGradient account. If
+        you have more than one, set <code>locationId</code> in its config file
+        to choose which. And if no readings show up, check that API access is
+        switched on in the AirGradient dashboard; airdash can’t read anything
+        without it.
+      </p>
+      <p>
         It’s also the oldest of the side projects on this site: I started it in
         2023, and it still gets updates.
       </p>

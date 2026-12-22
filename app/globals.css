@@ -714,6 +714,14 @@ a:hover {
   color: var(--mute);
 }
 
+/* With reduced motion the clip has no source and only its poster shows, so
+   its controls would do nothing. */
+@media (prefers-reduced-motion: reduce) {
+  .project-figure video::-webkit-media-controls {
+    display: none;
+  }
+}
+
 /* The project's picture, framed like the facts box so a light render or
    screenshot doesn't sit raw on the dark page, and never shown larger than
    it is. */
