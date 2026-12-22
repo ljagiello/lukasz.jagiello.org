@@ -51,8 +51,8 @@ export const story: Story = {
         I also opened one up. A Totem v3.5 is built around an ESP32-WROOM-32E
         module, a <span className="whitespace-nowrap">u-blox MAX-M10S</span>{" "}
         satellite receiver, and an ICM-20948, which combines the motion sensor
-        and the compass in one chip. The ring has
-        60 LEDs, with seven more under the crystal. The{" "}
+        and the compass in one chip. The ring has 60 LEDs, with seven more
+        under the crystal. The{" "}
         <a href="https://totem-cb8b3887.mintlify.app/reference/hardware">
           hardware page
         </a>{" "}
@@ -73,8 +73,11 @@ export const story: Story = {
       <p>
         This is independent research, not affiliated with or endorsed by Totem
         Labs. The firmware analysis is entirely static, and both tools have
-        only been tested against my own Totem. They’re deliberately designed
-        not to interact with or affect other people’s devices nearby.
+        only been tested against my own Totem. In <code>totemctl</code>,
+        that covers scanning, reading its status, and the compass lock; the
+        other commands, such as renaming, have only been through automated
+        tests. Both are deliberately designed not to interact with or affect
+        other people’s devices nearby.
       </p>
     </>
   ),
