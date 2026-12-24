@@ -179,7 +179,7 @@ export const projects: Project[] = [
     name: "crate-labels",
     category: "Music",
     description:
-      "Prints DJ labels for vinyl records. It looks a record up on Discogs and adds each track’s tempo and key, calculated in the browser from audio you play or load from a file. Labels print on Bluetooth label printers or through the print dialog.",
+      "Prints DJ labels for vinyl records. It looks a record up on Discogs and adds each track’s tempo and key, calculated in the browser or on your iPhone from audio you play or load from a file. Labels print on Bluetooth label printers or through the print dialog.",
     // A web app in TypeScript; the label engine, the tempo estimator and the
     // key network's training are Go, and the engine runs as WebAssembly.
     language: ["TypeScript", "Go"],
