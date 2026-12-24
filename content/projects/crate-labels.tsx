@@ -277,7 +277,7 @@ export const story: Story = {
   published: "2026-12-01T01:30:43-08:00",
   searchTitle: "crate-labels: Key detection vs Mixed In Key and rekordbox",
   searchDescription:
-    "How crate-labels finds BPM and key in the browser, and how its key detection scores against Mixed In Key 12 and rekordbox 7 on 604 tracks.",
+    "How crate-labels finds BPM and key in the browser and on iPhone, and how its key detection scores against Mixed In Key 12 and rekordbox 7 on 604 tracks.",
   image: {
     file: screenshot,
     path: "/img/crate-labels.webp",
@@ -320,8 +320,9 @@ export const story: Story = {
         TinyGo, so what you see in the preview is exactly the bitmap the printer
         gets: 640 × 560 dots at 203 dpi for the label above. In Chrome and Edge,
         Web Bluetooth sends it straight to Phomemo, Munbyn, and Clabel label
-        printers; that part is still in beta. Every other printer goes through
-        the print dialog, at the label’s exact size.
+        printers, and to the Niimbot B1, though nobody has tried that one yet.
+        Every other printer goes through the print dialog, at the label’s exact
+        size.
       </p>
       <figure className="project-figure">
         <Image
@@ -337,9 +338,26 @@ export const story: Story = {
       <p>
         The BPM and the key are worked out right in the browser, from a file, a
         recording, or whatever you play into a microphone or line-in, and the
-        audio is never uploaded. Both turned out to be a lot harder than they
-        look. The rest of this page is the story of how they work, what didn’t,
-        and which research papers helped along the way.
+        audio is never uploaded. The iPhone app does the same on the phone
+        itself: hold it near the speaker while the record plays, and it shows
+        both live.
+      </p>
+      <p>
+        You don’t have to measure every record yourself: the app can also use
+        what other people have measured. Sharing your own readings is off unless
+        you turn it on. Once it’s on, the BPM and the key you measure go to
+        everyone else who looks up that record, without your name. One wrong
+        reading could end up on a lot of labels, though, so a shared value fills
+        in by itself only once at least two other people agree on it. If only
+        one person has shared a reading, the app offers it and leaves the
+        decision to you.
+      </p>
+      <p>
+        Both the tempo and the key turned out to be a lot harder than they look.
+        The rest of this page is the story of how they work, what didn’t, and
+        which research papers helped along the way. If you only want the
+        numbers, they’re on the app’s{" "}
+        <a href="https://crate.jagiello.dev/accuracy">accuracy page</a>.
       </p>
 
       <h2>Tempo: the number a DJ sees</h2>
@@ -785,14 +803,15 @@ export const story: Story = {
       </p>
       <p>
         I wrote the network, its training, and its export in plain Go, straight
-        from the papers, without a machine-learning library. The browser runs
-        the same network in TypeScript, tests check that the two give the same
-        answers, and the weights take up 337 KB. One handy property: shifting a
-        track up a semitone moves its key up one too, so training shifts each
-        clip anywhere from 4 semitones down to 7 up and changes its key to
-        match, which covers all 12 keys. The training data is GiantSteps-MTG
-        Key’s 1,159 single-key tracks, plus labeled minute-long windows from
-        3,617 songs of FMAK, a key dataset built from the Free Music Archive by{" "}
+        from the papers, without a machine-learning library. The iPhone app runs
+        that Go code as it is. The browser runs the same network in TypeScript,
+        tests check that the two give the same answers, and the weights take up
+        337 KB. One handy property: shifting a track up a semitone moves its key
+        up one too, so training shifts each clip anywhere from 4 semitones down
+        to 7 up and changes its key to match, which covers all 12 keys. The
+        training data is GiantSteps-MTG Key’s 1,159 single-key tracks, plus
+        labeled minute-long windows from 3,617 songs of FMAK, a key dataset
+        built from the Free Music Archive by{" "}
         <a href="https://doi.org/10.5281/zenodo.10719860">
           Stella Wong and Gandalf Hernandez (2023)
         </a>. Since vinyl is what I mostly feed it, half of the training clips
@@ -915,6 +934,14 @@ export const story: Story = {
         78.6% of minor ones. On GiantSteps Key it’s 39 of the 93 major keys,
         against 378 of the 511 minor ones, and neither Mixed In Key 12 nor
         rekordbox 7.2.20 does better, with 35 of the 93 each.
+      </p>
+      <p>
+        The 604 previews are all dance music, so I also tried the network on
+        1,600 whole songs from FMAK, by 630 artists it never trained on. It got
+        67.1% of the keys exactly right, with a weighted score of 74.6, so it
+        does about as well outside the club. That’s a softer test, though: other
+        songs from FMAK were in the training data, and I didn’t save this set
+        for one final run.
       </p>
       <p>
         Two ideas didn’t make the cut: self-supervised pre-training on unlabeled
