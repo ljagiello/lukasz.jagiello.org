@@ -320,8 +320,9 @@ export const story: Story = {
         TinyGo, so what you see in the preview is exactly the bitmap the printer
         gets: 640 × 560 dots at 203 dpi for the label above. In Chrome and Edge,
         Web Bluetooth sends it straight to Phomemo, Munbyn, and Clabel label
-        printers. Every other printer goes through the print dialog, at the
-        label’s exact size.
+        printers, and to the Niimbot B1, though nobody has tried that one yet.
+        Every other printer goes through the print dialog, at the label’s exact
+        size.
       </p>
       <figure className="project-figure">
         <Image
@@ -342,12 +343,14 @@ export const story: Story = {
         both live.
       </p>
       <p>
-        You don’t have to measure every record yourself. If you turn sharing on,
-        the BPM and the key you measure go to everyone else who looks up that
-        record, without your name. One wrong reading could end up on a lot of
-        labels, though, so a shared value fills in by itself only once at least
-        two other people agree on it. If only one person has shared a reading,
-        the app offers it and leaves the decision to you.
+        You don’t have to measure every record yourself: the app can also use
+        what other people have measured. Sharing your own readings is off unless
+        you turn it on. Once it’s on, the BPM and the key you measure go to
+        everyone else who looks up that record, without your name. One wrong
+        reading could end up on a lot of labels, though, so a shared value fills
+        in by itself only once at least two other people agree on it. If only
+        one person has shared a reading, the app offers it and leaves the
+        decision to you.
       </p>
       <p>
         Both the tempo and the key turned out to be a lot harder than they look.
