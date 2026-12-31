@@ -1090,19 +1090,19 @@ export const story: Story = {
         the browser falling behind, the tempo reading starts over.
       </p>
       <p>
-        You can try it without logging in: open{" "}
-        <a href="https://crate.jagiello.dev/vinyl-bpm">the listening page</a>,
-        play a record near your phone or computer, and it tells you the BPM and
-        key, one track at a time. The same page shows how to tap out the BPM
-        and find the key by ear.
-      </p>
-      <p>
         I tried smarter ways of combining the readings: a filter that tracks the
         tempo over time, a running tally that slowly forgets, a window that
         grows, and holding the reading through breakdowns. None beat reading
         each window on its own by more than a percentage point. When a reading
         is wrong, it’s usually wrong at a consistent octave rather than
         flickering, so there wasn’t much for a smarter rule to fix.
+      </p>
+      <p>
+        You can try it yourself, without logging in: open{" "}
+        <a href="https://crate.jagiello.dev/vinyl-bpm">the listening page</a>,
+        press Listen, and play a record near your phone or computer. It tells
+        you the BPM and key, one track at a time. The same page shows how to tap
+        out the BPM and find the key by ear.
       </p>
 
       <h2>Reading list</h2>
