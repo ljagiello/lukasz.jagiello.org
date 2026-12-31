@@ -271,6 +271,62 @@ const keyScores = [
   { name: "rekordbox 7.1.2 (June 2025)", exact: "56.8%", weighted: "65.5", unrelated: "20.4%" },
 ];
 
+// The same kind of scores against GiantSteps+, on the 466 tracks that have one
+// clear key there (58 major, 408 minor) and are in Kuartz's public results
+// file, best exact score first. Kuartz, Mixed In Key 11 and Traktor Pro 4: the
+// keys in that file (kuartz.app/learn/key-detection-benchmark, 2026-11-12).
+// Mixed In Key 12: the owner's own run. All five scored by the same script.
+const correctedScores = [
+  { name: "Kuartz (November 2026)", exact: "88.0%", major: "62.1%", minor: "91.7%", weighted: "90.5" },
+  { name: "crate-labels key network", exact: "86.7%", major: "72.4%", minor: "88.7%", weighted: "89.5", ours: true },
+  { name: "Mixed In Key 11", exact: "85.0%", major: "53.4%", minor: "89.5%", weighted: "88.6" },
+  { name: "Mixed In Key 12 (my own run)", exact: "84.3%", major: "53.4%", minor: "88.7%", weighted: "88.2" },
+  { name: "Traktor Pro 4", exact: "77.0%", major: "55.2%", minor: "80.1%", weighted: "82.9" },
+];
+
+// The 620 FMAK songs kept aside (298 major, 322 minor), 30-second clips. Mixed
+// In Key 12: the owner's own run on the same clips (2026-12-31).
+const allStylesScores = [
+  { name: "crate-labels key network", exact: "80.5%", major: "76.5%", minor: "84.2%", weighted: "84.5", ours: true },
+  { name: "crate-labels’ previous network", exact: "70.2%", major: "67.4%", minor: "72.7%", weighted: "76.6" },
+  { name: "Mixed In Key 12 (my own run)", exact: "66.9%", major: "53.4%", minor: "79.5%", weighted: "73.9" },
+];
+
+// A function, not a component, so toMarkdown finds the table for llms-full.txt.
+function modeScoreTable(
+  label: string,
+  caption: string,
+  rows: { name: string; exact: string; major: string; minor: string; weighted: string; ours?: boolean }[],
+) {
+  return (
+    <div className="score-table" role="region" aria-label={label} tabIndex={0}>
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Detector</th>
+            <th scope="col">Exact keys</th>
+            <th scope="col">Major keys</th>
+            <th scope="col">Minor keys</th>
+            <th scope="col">Weighted (MIREX)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.name} className={row.ours ? "score-ours" : undefined}>
+              <th scope="row">{row.name}</th>
+              <td>{row.exact}</td>
+              <td>{row.major}</td>
+              <td>{row.minor}</td>
+              <td>{row.weighted}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 // The write-up on /projects/crate-labels. See index.ts for the fields.
 export const story: Story = {
   tagline: "Vinyl DJ labels with BPM and key from audio",
@@ -852,6 +908,12 @@ export const story: Story = {
         shipped. It also helps decide when to say “no clear key,” and if the
         network’s weights can’t load, it answers on its own.
       </p>
+      <p>
+        Plenty of ideas didn’t make the cut. Two from the days of the earlier
+        network: self-supervised pre-training on unlabeled audio from my library,
+        after STONE, and distilling two networks into one. Neither beat the
+        network I had by enough to be worth the trouble.
+      </p>
 
       <h2>How the key compares with Mixed In Key and rekordbox</h2>
       <p>
@@ -940,8 +1002,7 @@ export const story: Story = {
         as{" "}
         <a href="https://doi.org/10.5281/zenodo.4153506">GiantSteps+</a>, and
         for 33 of the network’s 78 unrelated answers, the new label is exactly
-        the key the network gave. On the 467 tracks GiantSteps+ gives one clear
-        key, the network scores 86.7%. Nobody has scored rekordbox 3.2.2 against
+        the key the network gave. Nobody has scored rekordbox 3.2.2 against
         GiantSteps+, though, so I can’t tell how much of its lead is in the
         labels.
       </p>
@@ -963,20 +1024,55 @@ export const story: Story = {
         whose key is easy to get wrong. And in GiantSteps+, about one track in
         five has no single clear key at all.
       </p>
+
+      <h3>The same tracks, with corrected keys</h3>
       <p>
-        The 604 previews are all dance music, so I also set aside 620 songs of
-        all styles from FMAK, by artists the network never trained on, and scored
-        them once, at the very end. This is where the new network pulls ahead: it
-        gets 80.5% of the keys exactly right, with a weighted score of 84.5. The
-        network before it got 70.2% of the same songs, and it may even have
-        trained on some of them. Major keys went from 67.4% to 76.5%, and minor
-        ones from 72.7% to 84.2%.
+        So I ran the comparison again, this time against GiantSteps+. In November
+        2026, the makers of Kuartz, another DJ program, published{" "}
+        <a href="https://kuartz.app/learn/key-detection-benchmark">
+          their own test
+        </a>{" "}
+        on these tracks, along with every key that Kuartz, Mixed In Key 11, and
+        Traktor Pro 4 found. I haven’t rerun those three; I took the keys from
+        their file, added Mixed In Key 12 and my network, and scored all five the
+        same way, on the 466 tracks in that file with one clear key:
       </p>
+      {modeScoreTable(
+        "Key detection scores against GiantSteps+",
+        "Key detection against the corrected keys of GiantSteps+, 466 dance tracks (58 major, 408 minor), most exact keys first",
+        correctedScores,
+      )}
       <p>
-        Plenty of ideas didn’t make the cut. Two from the days of the earlier
-        network: self-supervised pre-training on unlabeled audio from my library,
-        after STONE, and distilling two networks into one. Neither beat the
-        network I had by enough to be worth the trouble.
+        The gaps at the top are small enough to be luck. The network is 1.3
+        percentage points behind Kuartz, and the 95% confidence interval runs
+        from 3.9 behind to 1.3 ahead. It’s 2.4 points ahead of Mixed In Key 12,
+        and that one runs from 0.6 behind to 5.4 ahead. So on dance music, the
+        network is on par with Kuartz and with both versions of Mixed In Key, and
+        clearly ahead of Traktor. Kuartz is better at minor keys. In major keys
+        the network comes out on top, but with only 58 of those tracks, its lead
+        over Kuartz there could still be luck.
+      </p>
+
+      <h3>Music of all styles</h3>
+      <p>
+        All of that is dance music, so I also set aside 620 songs of all styles
+        from FMAK, by artists the network never trained on, and scored the
+        network on them once, at the very end. They’re 30-second clips. Later I
+        ran Mixed In Key 12 on the same clips:
+      </p>
+      {modeScoreTable(
+        "Key detection scores on 620 songs of all styles",
+        "Key detection on 620 FMAK songs of all styles (298 major, 322 minor), most exact keys first",
+        allStylesScores,
+      )}
+      <p>
+        This is where the new network pulls ahead. Its lead over Mixed In Key 12
+        is 13.5 points, with a confidence interval from 10.0 to 17.1, and most of
+        it comes from major keys. Two things to keep in mind, though. The network
+        also learned from FMAK, just from other artists, so it’s used to the way
+        these keys were labeled. And 30 seconds is short: normally, both would
+        hear the whole track. The network before this one may even have trained on
+        some of these songs, and it still came out 10.3 points behind.
       </p>
 
       <h2>Listening live</h2>
