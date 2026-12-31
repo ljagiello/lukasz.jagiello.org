@@ -535,10 +535,17 @@ export const story: Story = {
         tempo DJs count; with them, it was 93.1%, up from 91.8%. The test set
         has fewer of the hardest tempos than my library, so these numbers are a
         little generous; the improvement is what counts. On 30-second clips, it
-        was 92.9%. I’ve since added two small rules for rare cases. Across about
-        8,000 tracks of my library they changed 17 readings, so these numbers
-        still stand. In the browser, the whole thing takes under a second for a
+        was 92.9%. In the browser, the whole thing takes under a second for a
         6-minute track.
+      </p>
+      <p>
+        I’ve since added two small rules for rare cases, so those figures are
+        from before them. Across about 8,000 tracks of my library, they changed
+        17 readings, each from above 180 BPM to half, which is where rekordbox
+        has them. That isn’t free: most of the 17 are hardcore records that DJs
+        count at the faster tempo. When the app knows the record’s style, that
+        settles it. When it doesn’t, a gabber record can still end up at half,
+        and the 2× button next to the result puts it right.
       </p>
       <p>
         Then came the awkward part: an audio-fingerprint audit in the style of{" "}
@@ -814,6 +821,7 @@ export const story: Story = {
       </ul>
       <p>
         In December 2026, I replaced the old network with one I designed myself.
+        It’s on the web now, and the iPhone app gets it with its next version.
         It builds on this line of research and adds a few ideas of my own. It
         learned from GiantSteps-MTG Key; from FMAK, a key dataset built from the
         Free Music Archive by{" "}
@@ -976,8 +984,8 @@ export const story: Story = {
         Listen reads a record while it plays, through a microphone or a line-in.
         The first tempo reading comes after 8 seconds, then a new one every 2
         seconds from the last 30 seconds of audio, while the key builds up over
-        the whole listen. A confident key counts as settled after 40 seconds of
-        music: in my tests, about 94% of those readings matched the key of the
+        the whole listen. With the new network, a confident key counts as settled
+        after 40 seconds of music: in my tests, about 94% of those readings matched the key of the
         whole track. If the audio has a gap, from a pause, a dropout, or
         the browser falling behind, the tempo reading starts over.
       </p>
