@@ -9,7 +9,7 @@ export const updated = {
   // Each project page: site.ts, its own file in projects/ and its pictures
   projects: {
     "airdash": "2026-12-30T23:32:23-08:00",
-    "crate-labels": "2026-12-31T10:09:42-08:00",
+    "crate-labels": "2026-12-31T15:11:20-08:00",
     "ctf-skills": "2026-12-30T23:32:23-08:00",
     "git-clone": "2026-12-30T23:32:23-08:00",
     "gopower-z": "2026-12-30T23:32:23-08:00",
