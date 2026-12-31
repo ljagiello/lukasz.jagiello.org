@@ -348,13 +348,17 @@ export const story: Story = {
         on the shelf knows only what’s printed on it.
       </p>
       <p>
-        So I built crate-labels, a web app that prints DJ labels for vinyl. You
-        look a record up on Discogs, and it lays out the tracks and adds each
+        So I built crate-labels, a web app that prints{" "}
+        <a href="https://crate.jagiello.dev/dj-labels">DJ labels for vinyl</a>.
+        You look a record up on Discogs, and it lays out the tracks and adds each
         track’s tempo (BPM) and musical key, which it calculates from audio you
         play or load from a file. A label carries the track positions, the BPM,
         the key, and, if you like, a QR code that opens the record’s Discogs
-        page. It prints on Bluetooth thermal label printers, or on any printer
-        through the browser’s print dialog, and it’s free at{" "}
+        page. It prints on{" "}
+        <a href="https://crate.jagiello.dev/label-printer">
+          Bluetooth thermal label printers
+        </a>
+        , or on any printer through the browser’s print dialog, and it’s free at{" "}
         <a href="https://crate.jagiello.dev/">crate.jagiello.dev</a>. There’s
         also a free{" "}
         <a href="https://apps.apple.com/app/crate-labels/id6845381604">
@@ -1092,6 +1096,13 @@ export const story: Story = {
         each window on its own by more than a percentage point. When a reading
         is wrong, it’s usually wrong at a consistent octave rather than
         flickering, so there wasn’t much for a smarter rule to fix.
+      </p>
+      <p>
+        You can try it yourself, without logging in: open{" "}
+        <a href="https://crate.jagiello.dev/vinyl-bpm">the listening page</a>,
+        press Listen, and play a record near your phone or computer. It tells
+        you the BPM and key, one track at a time. The same page shows how to tap
+        out the BPM and find the key by ear.
       </p>
 
       <h2>Reading list</h2>
