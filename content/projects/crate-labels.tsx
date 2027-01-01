@@ -881,10 +881,9 @@ export const story: Story = {
       </ul>
       <p>
         In December 2026, I replaced the old network with one I designed myself.
-        It’s on the web now, and the iPhone app gets it with its next version.
-        It builds on this line of research and adds a few ideas of my own. It
-        learned from GiantSteps-MTG Key; from FMAK, a key dataset built from the
-        Free Music Archive by{" "}
+        It’s on the web and in the iPhone app now. It builds on this line of
+        research and adds a few ideas of my own. It learned from GiantSteps-MTG
+        Key; from FMAK, a key dataset built from the Free Music Archive by{" "}
         <a href="https://doi.org/10.5281/zenodo.10719860">
           Stella Wong and Gandalf Hernandez (2023)
         </a>; and from more Free Music Archive clips that came without a key. For
