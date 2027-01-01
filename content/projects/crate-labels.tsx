@@ -889,7 +889,7 @@ export const story: Story = {
       <p>
         For the final score, the network was tested once on GiantSteps Key{" "}
         (<a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>):
-        604 Beatport previews it never trained on. Two things help it there,
+        604 Beatport previews it never trained on. Two things may help it there,
         though: some of the music it learned from was collected and labeled the
         same way, and earlier versions were scored on this set too. Two numbers
         matter. One is the share of keys it gets exactly right. The other is the
