@@ -889,9 +889,11 @@ export const story: Story = {
       <p>
         For the final score, the network was tested once on GiantSteps Key{" "}
         (<a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>):
-        604 Beatport previews it never trained on, though earlier versions were
-        scored on it too. Two numbers matter. One is the share of keys it gets
-        exactly right. The other is the weighted score from{" "}
+        604 Beatport previews it never trained on. Two things may help it there,
+        though: some of the music it learned from was collected and labeled the
+        same way, and earlier versions were scored on this set too. Two numbers
+        matter. One is the share of keys it gets exactly right. The other is the
+        weighted score from{" "}
         <a href="https://web.archive.org/web/20240715181744/https://www.music-ir.org/mirex/wiki/2017:Audio_Key_Detection">
           MIREX
         </a>
@@ -1038,9 +1040,10 @@ export const story: Story = {
         This is where the new network pulls ahead. Its lead over Mixed In Key 12
         is 13.5 points, with a confidence interval from 10.0 to 17.1, and most of
         it comes from major keys. Two things to keep in mind, though. Some of the
-        music the network learned from had its keys labeled the same way, which
-        helps it here. And 30 seconds is short: normally, both would hear the
-        whole track. The network before this one came out 10.3 points behind.
+        music the network learned from was collected and labeled the same way,
+        which helps it here too. And 30 seconds is short: normally, both would
+        hear the whole track. The network before this one came out 10.3 points
+        behind.
       </p>
 
       <h2>Listening live</h2>
