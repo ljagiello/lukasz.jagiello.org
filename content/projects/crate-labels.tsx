@@ -361,7 +361,7 @@ export const story: Story = {
         , or on any printer through the browser’s print dialog, and it’s free at{" "}
         <a href="https://crate.jagiello.dev/">crate.jagiello.dev</a>. There’s
         also a free{" "}
-        <a href="https://apps.apple.com/app/crate-labels/id6845381604">
+        <a href="https://apps.apple.com/app/crate-labels/id6845381604?pt=127555922&ct=article&mt=8">
           iPhone app
         </a>.
       </p>
