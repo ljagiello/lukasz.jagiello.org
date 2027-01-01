@@ -754,11 +754,11 @@ export const story: Story = {
       <p>
         What comes out is 12 numbers, one per pitch class, to compare with the 24
         keys. Listeners’ ratings are one thing to compare them with; what dance
-        music really sounds like is another.{" "}
-        <a href="https://doi.org/10.5281/zenodo.1101082">GiantSteps-MTG Key</a>,
-        a set of key-annotated dance music excerpts from Beatport collected by
-        Ángel Faraldo, is where crate-labels learned that. I call this the
-        classical estimator. Its nemesis is old-skool hardcore and jungle, with
+        music really sounds like is another, as{" "}
+        <a href="https://doi.org/10.5281/zenodo.1101082">GiantSteps-MTG Key</a>{" "}
+        shows, a set of key-annotated dance music excerpts from Beatport
+        collected by Ángel Faraldo. I call this kind of comparison the classical
+        estimator. Its nemesis is old-skool hardcore and jungle, with
         their pitched samples and heavy breaks.
       </p>
       <figure className="project-figure">
@@ -831,8 +831,8 @@ export const story: Story = {
       <h2>The key network</h2>
       <p>
         The classical estimator does a decent job, but a neural network reads
-        keys more accurately. The first ones I shipped followed Filip
-        Korzeniowski and Gerhard Widmer’s{" "}
+        keys more accurately. A well-known one is Filip Korzeniowski and Gerhard
+        Widmer’s{" "}
         <a href="https://doi.org/10.5281/zenodo.1492399">
           “Genre-agnostic key classification with convolutional neural networks”
           (2018)
@@ -841,10 +841,9 @@ export const story: Story = {
         out is a probability for each of the 24 keys.
       </p>
       <p>
-        They had one stubborn habit, though: they kept hearing major keys as
-        minor. Training longer didn’t fix it, and neither did a bigger network or
-        a better balance of major and minor tracks. So I went back to the papers,
-        and a few of them changed how I look at the problem:
+        My first networks had one stubborn habit: they kept hearing major keys
+        as minor. Researchers have come at that kind of problem from several
+        sides:
       </p>
       <ul>
         <li>
@@ -881,51 +880,18 @@ export const story: Story = {
       </ul>
       <p>
         In December 2026, I replaced the old network with one I designed myself.
-        It’s on the web and in the iPhone app now. It builds on this line of
-        research and adds a few ideas of my own. It learned from GiantSteps-MTG
-        Key; from FMAK, a key dataset built from the Free Music Archive by{" "}
-        <a href="https://doi.org/10.5281/zenodo.10719860">
-          Stella Wong and Gandalf Hernandez (2023)
-        </a>; and from more Free Music Archive clips that came without a key. For
-        those, I used the answers of{" "}
-        <a href="https://arxiv.org/abs/2610.05336">
-          SheetSage2 (Jiang et al., 2026)
-        </a>, a much larger published model that turns recordings into lead
-        sheets. Since vinyl is what I mostly feed it, some of the training clips
-        also go through a simulated turntable. None of that music is in the app,
-        and there’s no way to get a song back out of the network: all it keeps is
-        459 KB of numbers.
-      </p>
-      <p>
-        The part that runs in the app is plain Go, without a machine-learning
-        library. The iPhone app runs that Go code as it is. The browser runs the
-        same network in TypeScript, and tests check that the two give the same
-        answers.
-      </p>
-      <p>
-        The classical estimator didn’t retire, though. It still runs alongside
-        the network. It measures how far the record is from standard pitch, so
-        the audio can be corrected before the network reads it. On audio 40 cents
-        off (a cent is a hundredth of a semitone), that raised exact answers in
-        cross-validation from 47–51% to 59–62%, measured on the first network I
-        shipped. It also helps decide when to say “no clear key,” and if the
-        network’s weights can’t load, it answers on its own.
-      </p>
-      <p>
-        Plenty of ideas didn’t make the cut. Two from the days of the earlier
-        network: self-supervised pre-training on unlabeled audio from my library,
-        after STONE, and distilling two networks into one. Neither beat the
-        network I had by enough to be worth the trouble.
+        It’s on the web and in the iPhone app now. The classical estimator didn’t
+        retire, though: if the network can’t load, it answers on its own. How
+        well each of them does is next.
       </p>
 
       <h2>How the key compares with Mixed In Key and rekordbox</h2>
       <p>
         For the final score, the network was tested once on GiantSteps Key{" "}
-        (<a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>),
-        a different set from GiantSteps-MTG Key: 604 Beatport previews it never
-        trained on, though earlier versions were scored on it too. Two numbers
-        matter. One is the share of keys it gets exactly right. The other is the
-        weighted score from{" "}
+        (<a href="https://doi.org/10.5281/zenodo.1414996">Knees et al., 2015</a>):
+        604 Beatport previews it never trained on, though earlier versions were
+        scored on it too. Two numbers matter. One is the share of keys it gets
+        exactly right. The other is the weighted score from{" "}
         <a href="https://web.archive.org/web/20240715181744/https://www.music-ir.org/mirex/wiki/2017:Audio_Key_Detection">
           MIREX
         </a>
@@ -1017,9 +983,9 @@ export const story: Story = {
         parallel key when the network rates it highly.
       </p>
       <p>
-        The weak spot is still major keys in dance music. In cross-validation on
-        GiantSteps-MTG Key, the new design gets 53.7% of major keys right, up from
-        46.1%, and 78.9% of minor ones, up from 77.2%. On GiantSteps Key it’s 41
+        The weak spot is still major keys in dance music. In cross-validation,
+        the new network gets 53.7% of major keys right, up from 46.1%, and 78.9%
+        of minor ones, up from 77.2%. On GiantSteps Key it’s 41
         of the 93 major keys, against 380 of the 511 minor ones, and neither
         Mixed In Key 12 nor rekordbox 7.2.20 does better, with 35 of the 93 each.
         Part of that may be the answer key. GiantSteps Key was built from
@@ -1071,11 +1037,10 @@ export const story: Story = {
       <p>
         This is where the new network pulls ahead. Its lead over Mixed In Key 12
         is 13.5 points, with a confidence interval from 10.0 to 17.1, and most of
-        it comes from major keys. Two things to keep in mind, though. The network
-        also learned from FMAK, just from other artists, so it’s used to the way
-        these keys were labeled. And 30 seconds is short: normally, both would
-        hear the whole track. The network before this one may even have trained on
-        some of these songs, and it still came out 10.3 points behind.
+        it comes from major keys. Two things to keep in mind, though. Some of the
+        music the network learned from had its keys labeled the same way, which
+        helps it here. And 30 seconds is short: normally, both would hear the
+        whole track. The network before this one came out 10.3 points behind.
       </p>
 
       <h2>Listening live</h2>
@@ -1284,7 +1249,7 @@ export const story: Story = {
             “Genre-agnostic key classification with convolutional neural
             networks”
           </a>
-          , ISMIR 2018. The design my first networks followed.
+          , ISMIR 2018. Reading the key from a spectrogram, like a picture.
         </li>
         <li>
           Elowsson and Friberg,{" "}
@@ -1338,8 +1303,8 @@ export const story: Story = {
           <a href="https://doi.org/10.5281/zenodo.1101082">
             GiantSteps-MTG Key
           </a>
-          , a training set, which is on Zenodo as the Beatport EDM Key
-          Dataset.
+          , the dance music in the chart, which is on Zenodo as the Beatport EDM
+          Key Dataset.
         </li>
         <li>
           Wong and Hernandez,{" "}
@@ -1347,20 +1312,12 @@ export const story: Story = {
             “FMAK: a dataset of key and mode annotations for the Free Music
             Archive”
           </a>
-          , ISMIR 2023 late-breaking demo; the link is the dataset. The extra
-          training songs, in{" "}
+          , ISMIR 2023 late-breaking demo; the link is the dataset. The 620 songs
+          of all styles come from{" "}
           <a href="https://doi.org/10.5281/zenodo.12759100">
             the revised version
           </a>{" "}
           released with STONE.
-        </li>
-        <li>
-          Jiang, Yuan, Pan, Xue, Guo, Xia, and LeCun,{" "}
-          <a href="https://arxiv.org/abs/2610.05336">
-            “SheetSage2: coherent lead-sheet transcription with synthetic
-            supervision”
-          </a>
-          , arXiv, 2026. The keys of the training clips that had none.
         </li>
         <li>
           <a href="https://web.archive.org/web/20240715181744/https://www.music-ir.org/mirex/wiki/2017:Audio_Key_Detection">
