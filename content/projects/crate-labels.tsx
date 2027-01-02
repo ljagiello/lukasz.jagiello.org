@@ -628,6 +628,16 @@ export const story: Story = {
         small to be sure of.
       </p>
       <p>
+        That simulation turned out to be harsher than real records. In January
+        2027, I tested 557 tracks of my library that were recorded from vinyl,
+        with a model that had seen neither them nor copies of them, and without
+        styles: 93.0% of whole tracks were exact, and 92.1% of 30-second clips.
+        Then I mixed the crackle of real records into the clips. At 25 dB below
+        the music, which is a noisy record, 91.9% were still exact. At 5 dB,
+        which is a ruined one, it was 84.9%. The app got the files themselves,
+        so what a microphone in a room adds is still to be measured.
+      </p>
+      <p>
         Beating my own previous version doesn’t prove much, so I also ran other
         methods on an older set of 600 tracks. Fair warning: that set flatters
         crate-labels. It was used to tune the previous version, and it was never
